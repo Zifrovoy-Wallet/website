@@ -2,12 +2,12 @@ import { ArrowLeft } from "lucide-react";
 import { Footer } from "./Footer";
 
 /* Legal pages (Privacy Policy / Terms of Use) for PROEKT TSIFROVOI OSOO,
-   doing business as Zifrovoy. Modeled on a standard non-custodial wallet
-   policy set, adapted with Zifrovoy data and Kyrgyz Republic governing law.
+   doing business as Zifra. Modeled on a standard non-custodial wallet
+   policy set, adapted with Zifra data and Kyrgyz Republic governing law.
    Routed from App.tsx at /terms and /privacy. */
 
 const COMPANY = "PROEKT TSIFROVOI OSOO";
-const DBA = "Zifrovoy";
+const DBA = "Zifra";
 const ADDRESS = "5, 18 per. Klubny, Bishkek, Kyrgyz Republic";
 const DUNS = "44-756-0123";
 const EMAIL = "hi@zifrovoy.com";
@@ -38,7 +38,7 @@ export function LegalPage({ kind }: { kind: "terms" | "privacy" }) {
         <div className="max-w-3xl mx-auto flex items-center justify-between">
           <a href="/" className="flex items-center gap-2 text-black">
             <img src="/logo.png" alt="" className="w-6 h-6" style={{ filter: "brightness(0)" }} />
-            <span className="text-lg font-medium tracking-tight">Zifrovoy</span>
+            <span className="text-lg font-medium tracking-tight">Zifra</span>
           </a>
           <a href="/" className="inline-flex items-center gap-1.5 text-black/60 hover:text-black text-sm transition-colors">
             <ArrowLeft className="w-4 h-4" /> Back to home

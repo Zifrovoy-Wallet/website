@@ -23,7 +23,7 @@ export function Navbar() {
             className="w-7 h-7"
             style={{ filter: "brightness(0)" }}
           />
-          <span className="text-2xl font-medium tracking-tight">Zifrovoy</span>
+          <span className="text-2xl font-medium tracking-tight">Zifra</span>
         </a>
         <div className="hidden md:flex items-center gap-8">
           {links.map((l) => (

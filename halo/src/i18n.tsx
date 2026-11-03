@@ -195,7 +195,7 @@ const ru: Dict = {
     eyebrow: "AI-кошелёк",
     heading1: "Умный доход -",
     heading2: "на автопилоте.",
-    lead: "Zifrovoy - кошелёк со встроенным ИИ. Спросите ассистента простым языком, настройте автоматизации, повторяйте топ-трейдеров - деньги работают, пока вы заняты своими делами.",
+    lead: "Zifra - кошелёк со встроенным ИИ. Спросите ассистента простым языком, настройте автоматизации, повторяйте топ-трейдеров - деньги работают, пока вы заняты своими делами.",
     tagChat: "AI-ассистент",
     fChatTitle: "Спросите что угодно",
     fChatBody:
@@ -219,8 +219,8 @@ const ru: Dict = {
     nodeExecute: "Сделка",
   },
   info: {
-    eyebrow: "Почему Zifrovoy",
-    heading: "Знакомьтесь - Zifrovoy.",
+    eyebrow: "Почему Zifra",
+    heading: "Знакомьтесь - Zifra.",
     cta: "Узнать больше",
     lead: "Не ещё один кошелёк, а тот, который вы реально будете открывать каждый день. Минимум кликов, максимум контроля - и никаких скрытых комиссий.",
     card1Title1: "Ваши ключи -",
@@ -294,12 +294,12 @@ const ru: Dict = {
     heading: "Что говорят пользователи.",
     rating: "Скоро в App Store · ранний доступ",
     q1Text:
-      "Zifrovoy - лучший кошелёк, которым я пользовался. Мгновенные переводы, низкие комиссии и потрясающий интерфейс.",
+      "Zifra - лучший кошелёк, которым я пользовался. Мгновенные переводы, низкие комиссии и потрясающий интерфейс.",
     q1Name: "Алексей М.",
     q1Role: "Блокчейн-аналитик",
     q1Init: "АМ",
     q2Text:
-      "Копитрейдинг перпов на Hyperliquid через Zifrovoy - буквально следую за топ-трейдерами в один клик. Удобно и прозрачно: вижу каждую сделку и в любой момент могу остановиться.",
+      "Копитрейдинг перпов на Hyperliquid через Zifra - буквально следую за топ-трейдерами в один клик. Удобно и прозрачно: вижу каждую сделку и в любой момент могу остановиться.",
     q2Name: "Екатерина К.",
     q2Role: "Частный инвестор",
     q2Init: "ЕК",
@@ -313,19 +313,19 @@ const ru: Dict = {
     eyebrow: "FAQ",
     heading1: "Частые",
     heading2: "вопросы.",
-    lead: "Всё, что нужно знать о Zifrovoy - от безопасности до копитрейдинга на Hyperliquid.",
+    lead: "Всё, что нужно знать о Zifra - от безопасности до копитрейдинга на Hyperliquid.",
     cta: "Создать аккаунт",
     supportEyebrow: "Не нашли ответ?",
     supportTitle1: "Напишите нам - поможем",
     supportTitle2: "разобраться за минуту.",
     items: [
       {
-        q: "Что такое Zifrovoy?",
-        a: "Zifrovoy - некастодиальный криптокошелёк для хранения, отправки и обмена активов. Поддерживает EOA и смарт-аккаунты, а ещё - копитрейдинг перпов на Hyperliquid в один клик.",
+        q: "Что такое Zifra?",
+        a: "Zifra - некастодиальный криптокошелёк для хранения, отправки и обмена активов. Поддерживает EOA и смарт-аккаунты, а ещё - копитрейдинг перпов на Hyperliquid в один клик.",
       },
       {
-        q: "Безопасен ли Zifrovoy?",
-        a: "Да. Zifrovoy - полностью некастодиальный кошелёк: только вы контролируете свои ключи. Передовое шифрование, поддержка аппаратных кошельков, приватные ключи никогда не покидают ваше устройство.",
+        q: "Безопасен ли Zifra?",
+        a: "Да. Zifra - полностью некастодиальный кошелёк: только вы контролируете свои ключи. Передовое шифрование, поддержка аппаратных кошельков, приватные ключи никогда не покидают ваше устройство.",
       },
       {
         q: "Какие криптовалюты поддерживаются?",
@@ -356,7 +356,7 @@ const ru: Dict = {
   footer: {
     description:
       "Храните, отправляйте и обменивайте криптовалюту - без лишних шагов и скрытых комиссий. Копитрейдинг перпов на Hyperliquid включён.",
-    copyright: "© 2026 Zifrovoy. Все права защищены.",
+    copyright: "© 2026 Zifra. Все права защищены.",
     col1Title: "Продукт",
     col1Items: ["Кошелёк", "Копитрейдинг", "Умный доход", "Вход через соцсети"],
     col2Title: "Компания",
@@ -396,7 +396,7 @@ const en: Dict = {
     eyebrow: "AI-powered wallet",
     heading1: "Smart income -",
     heading2: "on autopilot.",
-    lead: "Zifrovoy is a wallet with AI built in. Ask the assistant in plain language, set up automations, copy top traders - your money works while you get on with your day.",
+    lead: "Zifra is a wallet with AI built in. Ask the assistant in plain language, set up automations, copy top traders - your money works while you get on with your day.",
     tagChat: "AI assistant",
     fChatTitle: "Just ask",
     fChatBody:
@@ -420,8 +420,8 @@ const en: Dict = {
     nodeExecute: "Execute",
   },
   info: {
-    eyebrow: "Why Zifrovoy",
-    heading: "Meet Zifrovoy.",
+    eyebrow: "Why Zifra",
+    heading: "Meet Zifra.",
     cta: "Learn more",
     lead: "Not just another wallet - the one you'll actually open every day. Fewer clicks, more control, and zero hidden fees.",
     card1Title1: "Your keys -",
@@ -495,12 +495,12 @@ const en: Dict = {
     heading: "What users are saying.",
     rating: "Coming soon to App Store · early access",
     q1Text:
-      "Zifrovoy is the best wallet I've used. Instant transfers, low fees and a stunning interface.",
+      "Zifra is the best wallet I've used. Instant transfers, low fees and a stunning interface.",
     q1Name: "Alex M.",
     q1Role: "Blockchain analyst",
     q1Init: "AM",
     q2Text:
-      "Copy trading perps on Hyperliquid through Zifrovoy - I literally follow top traders in one click. Simple and transparent: I see every trade and can stop any time.",
+      "Copy trading perps on Hyperliquid through Zifra - I literally follow top traders in one click. Simple and transparent: I see every trade and can stop any time.",
     q2Name: "Kate K.",
     q2Role: "Private investor",
     q2Init: "KK",
@@ -514,19 +514,19 @@ const en: Dict = {
     eyebrow: "FAQ",
     heading1: "Frequently",
     heading2: "asked.",
-    lead: "Everything you need to know about Zifrovoy - from security to copy trading on Hyperliquid.",
+    lead: "Everything you need to know about Zifra - from security to copy trading on Hyperliquid.",
     cta: "Create account",
     supportEyebrow: "Didn't find an answer?",
     supportTitle1: "Message us - we'll help",
     supportTitle2: "you sort it in a minute.",
     items: [
       {
-        q: "What is Zifrovoy?",
-        a: "Zifrovoy is a non-custodial crypto wallet for storing, sending and swapping assets. It supports EOA and smart accounts plus one-click copy trading of perps on Hyperliquid.",
+        q: "What is Zifra?",
+        a: "Zifra is a non-custodial crypto wallet for storing, sending and swapping assets. It supports EOA and smart accounts plus one-click copy trading of perps on Hyperliquid.",
       },
       {
-        q: "Is Zifrovoy secure?",
-        a: "Yes. Zifrovoy is fully non-custodial: only you control the keys. State-of-the-art encryption, hardware-wallet support, and private keys that never leave your device.",
+        q: "Is Zifra secure?",
+        a: "Yes. Zifra is fully non-custodial: only you control the keys. State-of-the-art encryption, hardware-wallet support, and private keys that never leave your device.",
       },
       {
         q: "Which cryptocurrencies are supported?",
@@ -557,7 +557,7 @@ const en: Dict = {
   footer: {
     description:
       "Store, send and swap crypto - no extra steps, no hidden fees. Hyperliquid perps copy trading included.",
-    copyright: "© 2026 Zifrovoy. All rights reserved.",
+    copyright: "© 2026 Zifra. All rights reserved.",
     col1Title: "Product",
     col1Items: ["Wallet", "Copy trading", "Smart income", "Social login"],
     col2Title: "Company",
@@ -597,7 +597,7 @@ const kk: Dict = {
     eyebrow: "AI-әмиян",
     heading1: "Ақылды табыс -",
     heading2: "автопилотта.",
-    lead: "Zifrovoy - ішіне жасанды интеллект кірістірілген әмиян. Ассистенттен қарапайым тілмен сұраңыз, автоматтандырулар орнатыңыз, үздік трейдерлерді қайталаңыз - сіз өз ісіңізбен айналысып жүргенде ақша жұмыс істейді.",
+    lead: "Zifra - ішіне жасанды интеллект кірістірілген әмиян. Ассистенттен қарапайым тілмен сұраңыз, автоматтандырулар орнатыңыз, үздік трейдерлерді қайталаңыз - сіз өз ісіңізбен айналысып жүргенде ақша жұмыс істейді.",
     tagChat: "AI-ассистент",
     fChatTitle: "Кез келген нәрсені сұраңыз",
     fChatBody:
@@ -621,8 +621,8 @@ const kk: Dict = {
     nodeExecute: "Мәміле",
   },
   info: {
-    eyebrow: "Неліктен Zifrovoy",
-    heading: "Танысыңыз - Zifrovoy.",
+    eyebrow: "Неліктен Zifra",
+    heading: "Танысыңыз - Zifra.",
     cta: "Толығырақ",
     lead: "Бұл кезекті әмиян емес - сіз күн сайын ашатын әмиян. Минимум басу, максимум бақылау - жасырын комиссиялар жоқ.",
     card1Title1: "Сіздің кілттеріңіз -",
@@ -696,12 +696,12 @@ const kk: Dict = {
     heading: "Қолданушылар не дейді.",
     rating: "Жақында App Store'да · ерте қол жеткізу",
     q1Text:
-      "Zifrovoy - мен қолданған ең үздік әмиян. Лезде аударымдар, төмен комиссиялар және керемет интерфейс.",
+      "Zifra - мен қолданған ең үздік әмиян. Лезде аударымдар, төмен комиссиялар және керемет интерфейс.",
     q1Name: "Алексей М.",
     q1Role: "Блокчейн-талдаушы",
     q1Init: "АМ",
     q2Text:
-      "Zifrovoy арқылы Hyperliquid перптерін копитрейдинг - үздік трейдерлерді бір басумен қайталаймын. Ыңғайлы әрі ашық: әр мәмілені көремін және кез келген сәтте тоқтай аламын.",
+      "Zifra арқылы Hyperliquid перптерін копитрейдинг - үздік трейдерлерді бір басумен қайталаймын. Ыңғайлы әрі ашық: әр мәмілені көремін және кез келген сәтте тоқтай аламын.",
     q2Name: "Екатерина К.",
     q2Role: "Жеке инвестор",
     q2Init: "ЕК",
@@ -715,19 +715,19 @@ const kk: Dict = {
     eyebrow: "FAQ",
     heading1: "Жиі қойылатын",
     heading2: "сұрақтар.",
-    lead: "Zifrovoy туралы білу керек барлық нәрсе - қауіпсіздіктен Hyperliquid копитрейдингіне дейін.",
+    lead: "Zifra туралы білу керек барлық нәрсе - қауіпсіздіктен Hyperliquid копитрейдингіне дейін.",
     cta: "Аккаунт құру",
     supportEyebrow: "Жауап таппадыңыз ба?",
     supportTitle1: "Бізге жазыңыз - бір минутта",
     supportTitle2: "көмектесеміз.",
     items: [
       {
-        q: "Zifrovoy дегеніміз не?",
-        a: "Zifrovoy - активтерді сақтау, жіберу және айырбастауға арналған кастодиалды емес криптоәмиян. EOA мен смарт-аккаунттарды, сондай-ақ Hyperliquid-те перптерді бір басумен копитрейдингті қолдайды.",
+        q: "Zifra дегеніміз не?",
+        a: "Zifra - активтерді сақтау, жіберу және айырбастауға арналған кастодиалды емес криптоәмиян. EOA мен смарт-аккаунттарды, сондай-ақ Hyperliquid-те перптерді бір басумен копитрейдингті қолдайды.",
       },
       {
-        q: "Zifrovoy қауіпсіз бе?",
-        a: "Иә. Zifrovoy - толығымен кастодиалды емес әмиян: кілттерді тек сіз бақылайсыз. Озық шифрлау, аппараттық әмияндарға қолдау, жеке кілттер құрылғыңыздан ешқашан шықпайды.",
+        q: "Zifra қауіпсіз бе?",
+        a: "Иә. Zifra - толығымен кастодиалды емес әмиян: кілттерді тек сіз бақылайсыз. Озық шифрлау, аппараттық әмияндарға қолдау, жеке кілттер құрылғыңыздан ешқашан шықпайды.",
       },
       {
         q: "Қандай криптовалюталар қолдау тапқан?",
@@ -758,7 +758,7 @@ const kk: Dict = {
   footer: {
     description:
       "Криптовалютаны сақтаңыз, жіберіңіз және айырбастаңыз - артық қадамдар мен жасырын комиссияларсыз. Hyperliquid перптерінің копитрейдингі қосылған.",
-    copyright: "© 2026 Zifrovoy. Барлық құқықтары қорғалған.",
+    copyright: "© 2026 Zifra. Барлық құқықтары қорғалған.",
     col1Title: "Өнім",
     col1Items: ["Әмиян", "Копитрейдинг", "Ақылды табыс", "Әлеуметтік желі арқылы кіру"],
     col2Title: "Компания",
@@ -798,7 +798,7 @@ const ky: Dict = {
     eyebrow: "AI-капчык",
     heading1: "Акылдуу киреше -",
     heading2: "автопилотто.",
-    lead: "Zifrovoy - ичине жасалма интеллект киргизилген капчык. Ассистенттен жөнөкөй тил менен сураңыз, автоматташтырууларды жөндөңүз, мыкты трейдерлерди кайталаңыз - сиз өз ишиңиз менен алек болуп жүргөндө акча иштейт.",
+    lead: "Zifra - ичине жасалма интеллект киргизилген капчык. Ассистенттен жөнөкөй тил менен сураңыз, автоматташтырууларды жөндөңүз, мыкты трейдерлерди кайталаңыз - сиз өз ишиңиз менен алек болуп жүргөндө акча иштейт.",
     tagChat: "AI-ассистент",
     fChatTitle: "Каалаганды сураңыз",
     fChatBody:
@@ -822,8 +822,8 @@ const ky: Dict = {
     nodeExecute: "Бүтүм",
   },
   info: {
-    eyebrow: "Эмне үчүн Zifrovoy",
-    heading: "Таанышыңыз - Zifrovoy.",
+    eyebrow: "Эмне үчүн Zifra",
+    heading: "Таанышыңыз - Zifra.",
     cta: "Көбүрөөк билүү",
     lead: "Бул кезектеги капчык эмес - сиз күн сайын ачкан капчык. Минимум баскычтар, максимум көзөмөл - жашыруун комиссиясыз.",
     card1Title1: "Сиздин ачкычтарыңыз -",
@@ -897,12 +897,12 @@ const ky: Dict = {
     heading: "Колдонуучулар эмне дейт.",
     rating: "Жакында App Store'до · эрте жетүү",
     q1Text:
-      "Zifrovoy - мен колдонгон эң мыкты капчык. Тез которуулар, төмөн комиссиялар жана сонун интерфейс.",
+      "Zifra - мен колдонгон эң мыкты капчык. Тез которуулар, төмөн комиссиялар жана сонун интерфейс.",
     q1Name: "Алексей М.",
     q1Role: "Блокчейн-аналитик",
     q1Init: "АМ",
     q2Text:
-      "Zifrovoy аркылуу Hyperliquid перптерин копитрейдинг - мыкты трейдерлерди бир баскыч менен кайталайм. Ыңгайлуу жана ачык: ар бир бүтүмдү көрөм жана каалаган убакта токтото алам.",
+      "Zifra аркылуу Hyperliquid перптерин копитрейдинг - мыкты трейдерлерди бир баскыч менен кайталайм. Ыңгайлуу жана ачык: ар бир бүтүмдү көрөм жана каалаган убакта токтото алам.",
     q2Name: "Екатерина К.",
     q2Role: "Жеке инвестор",
     q2Init: "ЕК",
@@ -916,19 +916,19 @@ const ky: Dict = {
     eyebrow: "FAQ",
     heading1: "Көп берилген",
     heading2: "суроолор.",
-    lead: "Zifrovoy жөнүндө билиш керек болгон баары - коопсуздуктан Hyperliquid копитрейдингине чейин.",
+    lead: "Zifra жөнүндө билиш керек болгон баары - коопсуздуктан Hyperliquid копитрейдингине чейин.",
     cta: "Аккаунт түзүү",
     supportEyebrow: "Жооп таппадыңызбы?",
     supportTitle1: "Бизге жазыңыз - бир мүнөттө",
     supportTitle2: "чечүүгө жардам беребиз.",
     items: [
       {
-        q: "Zifrovoy деген эмне?",
-        a: "Zifrovoy - активдерди сактоо, жөнөтүү жана алмашуу үчүн кастодиалдык эмес криптокапчык. EOA жана смарт-аккаунттарды, ошондой эле Hyperliquid'те перптерди бир баскыч менен копитрейдингди колдойт.",
+        q: "Zifra деген эмне?",
+        a: "Zifra - активдерди сактоо, жөнөтүү жана алмашуу үчүн кастодиалдык эмес криптокапчык. EOA жана смарт-аккаунттарды, ошондой эле Hyperliquid'те перптерди бир баскыч менен копитрейдингди колдойт.",
       },
       {
-        q: "Zifrovoy коопсузбу?",
-        a: "Ооба. Zifrovoy - толугу менен кастодиалдык эмес капчык: ачкычтарды сиз гана көзөмөлдөйсүз. Алдыңкы шифрлөө, аппараттык капчыктарга колдоо, жеке ачкычтар түзмөгүңүздөн эч качан чыкпайт.",
+        q: "Zifra коопсузбу?",
+        a: "Ооба. Zifra - толугу менен кастодиалдык эмес капчык: ачкычтарды сиз гана көзөмөлдөйсүз. Алдыңкы шифрлөө, аппараттык капчыктарга колдоо, жеке ачкычтар түзмөгүңүздөн эч качан чыкпайт.",
       },
       {
         q: "Кайсы криптовалюталар колдоого алынат?",
@@ -959,7 +959,7 @@ const ky: Dict = {
   footer: {
     description:
       "Криптовалютаны сактаңыз, жөнөтүңүз жана алмаштырыңыз - ашыкча кадамсыз жана жашыруун комиссиясыз. Hyperliquid перптеринин копитрейдинги кошулган.",
-    copyright: "© 2026 Zifrovoy. Бардык укуктар корголгон.",
+    copyright: "© 2026 Zifra. Бардык укуктар корголгон.",
     col1Title: "Продукт",
     col1Items: ["Капчык", "Копитрейдинг", "Акылдуу киреше", "Соцтармак аркылуу кирүү"],
     col2Title: "Компания",
@@ -999,7 +999,7 @@ const uz: Dict = {
     eyebrow: "AI-hamyon",
     heading1: "Aqlli daromad -",
     heading2: "avtopilotda.",
-    lead: "Zifrovoy - sun'iy intellekt o'rnatilgan hamyon. Assistentdan oddiy tilda so'rang, avtomatlashtirishlarni sozlang, eng yaxshi treyderlarni takrorlang - siz o'z ishingiz bilan band bo'lganingizda pul ishlaydi.",
+    lead: "Zifra - sun'iy intellekt o'rnatilgan hamyon. Assistentdan oddiy tilda so'rang, avtomatlashtirishlarni sozlang, eng yaxshi treyderlarni takrorlang - siz o'z ishingiz bilan band bo'lganingizda pul ishlaydi.",
     tagChat: "AI-assistent",
     fChatTitle: "Shunchaki so'rang",
     fChatBody:
@@ -1023,8 +1023,8 @@ const uz: Dict = {
     nodeExecute: "Bitim",
   },
   info: {
-    eyebrow: "Nima uchun Zifrovoy",
-    heading: "Tanishing - Zifrovoy.",
+    eyebrow: "Nima uchun Zifra",
+    heading: "Tanishing - Zifra.",
     cta: "Batafsil",
     lead: "Yana bir hamyon emas, balki siz har kuni haqiqatan ochadigan hamyon. Kamroq bosish, ko'proq nazorat - yashirin komissiyalarsiz.",
     card1Title1: "Sizning kalitlaringiz -",
@@ -1098,12 +1098,12 @@ const uz: Dict = {
     heading: "Foydalanuvchilar nima deydi.",
     rating: "Tez orada App Store'da · erta kirish",
     q1Text:
-      "Zifrovoy - men ishlatgan eng yaxshi hamyon. Bir zumda o'tkazmalar, past komissiyalar va zo'r interfeys.",
+      "Zifra - men ishlatgan eng yaxshi hamyon. Bir zumda o'tkazmalar, past komissiyalar va zo'r interfeys.",
     q1Name: "Alex M.",
     q1Role: "Blokcheyn-tahlilchi",
     q1Init: "AM",
     q2Text:
-      "Zifrovoy orqali Hyperliquid'da perplar uchun copy trading - eng yaxshi treyderlarni bir bosishda kuzataman. Qulay va shaffof: har bir bitimni ko'raman va istalgan vaqtda to'xtata olaman.",
+      "Zifra orqali Hyperliquid'da perplar uchun copy trading - eng yaxshi treyderlarni bir bosishda kuzataman. Qulay va shaffof: har bir bitimni ko'raman va istalgan vaqtda to'xtata olaman.",
     q2Name: "Katya K.",
     q2Role: "Xususiy investor",
     q2Init: "KK",
@@ -1117,19 +1117,19 @@ const uz: Dict = {
     eyebrow: "FAQ",
     heading1: "Tez-tez beriladigan",
     heading2: "savollar.",
-    lead: "Zifrovoy haqida bilishingiz kerak bo'lgan hamma narsa - xavfsizlikdan Hyperliquid copy trading'gacha.",
+    lead: "Zifra haqida bilishingiz kerak bo'lgan hamma narsa - xavfsizlikdan Hyperliquid copy trading'gacha.",
     cta: "Hisob yaratish",
     supportEyebrow: "Javob topa olmadingizmi?",
     supportTitle1: "Bizga yozing - bir daqiqada",
     supportTitle2: "hal qilishga yordam beramiz.",
     items: [
       {
-        q: "Zifrovoy nima?",
-        a: "Zifrovoy - aktivlarni saqlash, yuborish va ayirboshlash uchun kustodial bo'lmagan kripto hamyon. EOA va smart-hisoblarni, shuningdek Hyperliquid'da perplar uchun bir bosishli copy trading'ni qo'llab-quvvatlaydi.",
+        q: "Zifra nima?",
+        a: "Zifra - aktivlarni saqlash, yuborish va ayirboshlash uchun kustodial bo'lmagan kripto hamyon. EOA va smart-hisoblarni, shuningdek Hyperliquid'da perplar uchun bir bosishli copy trading'ni qo'llab-quvvatlaydi.",
       },
       {
-        q: "Zifrovoy xavfsizmi?",
-        a: "Ha. Zifrovoy - to'liq kustodial bo'lmagan hamyon: kalitlarni faqat siz boshqarasiz. Ilg'or shifrlash, apparat hamyonlarini qo'llab-quvvatlash, shaxsiy kalitlar hech qachon qurilmangizdan chiqmaydi.",
+        q: "Zifra xavfsizmi?",
+        a: "Ha. Zifra - to'liq kustodial bo'lmagan hamyon: kalitlarni faqat siz boshqarasiz. Ilg'or shifrlash, apparat hamyonlarini qo'llab-quvvatlash, shaxsiy kalitlar hech qachon qurilmangizdan chiqmaydi.",
       },
       {
         q: "Qaysi kriptovalyutalar qo'llab-quvvatlanadi?",
@@ -1160,7 +1160,7 @@ const uz: Dict = {
   footer: {
     description:
       "Kriptovalyutani saqlang, yuboring va ayirboshlang - ortiqcha qadamlar va yashirin komissiyalarsiz. Hyperliquid perplari uchun copy trading kiritilgan.",
-    copyright: "© 2026 Zifrovoy. Barcha huquqlar himoyalangan.",
+    copyright: "© 2026 Zifra. Barcha huquqlar himoyalangan.",
     col1Title: "Mahsulot",
     col1Items: ["Hamyon", "Copy trading", "Aqlli daromad", "Ijtimoiy tarmoq orqali kirish"],
     col2Title: "Kompaniya",

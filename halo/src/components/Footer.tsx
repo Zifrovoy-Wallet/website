@@ -36,7 +36,7 @@ export function Footer() {
                 style={{ filter: "brightness(0)" }}
               />
               <span className="text-xl font-medium tracking-tight">
-                Zifrovoy
+                Zifra
               </span>
             </div>
             <p className="text-black/60 text-sm leading-relaxed">

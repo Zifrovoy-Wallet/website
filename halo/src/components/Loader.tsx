@@ -31,7 +31,7 @@ export function Loader({ visible }: LoaderProps) {
           className="text-black text-xl font-medium tracking-tight"
           style={{ letterSpacing: "-0.02em", opacity: 0.85 }}
         >
-          Zifrovoy
+          Zifra
         </span>
       </div>
       <style>{`
