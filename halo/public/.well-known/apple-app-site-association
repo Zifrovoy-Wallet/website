@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["HPU4FF7RC4.com.zifrovoy"],
+        "components": [
+          { "/": "/app", "comment": "The app's home" },
+          { "/": "/app/*", "comment": "Any app screen: /app/<route> opens zifrovoy:///<route>" }
+        ]
+      }
+    ]
+  }
+}
