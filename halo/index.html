@@ -19,6 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600;800&family=Roboto+Mono:wght@400;500&family=Reem+Kufi:wght@400;600&display=swap">
+<script>(function(){var r=document.documentElement;r.classList.add("js");try{var m=localStorage.getItem("zifrovoy.mode");if(m==="dark"||m==="light")r.setAttribute("data-theme",m);}catch(e){}})();</script>
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <style>
 /* Layout: a desert read in scan rows. Wide horizontal bands, hairline rules,
@@ -52,18 +53,6 @@
 
   --wrap: 1240px;
   --ease: cubic-bezier(.2, .8, .2, 1);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --ground: #15121c; --ground-2: #1e1a28; --surface: #1b1724;
-    --ink: #efeaf3; --ink-2: #aaa2b8; --ink-3: #8c8499;
-    --rule: rgba(239, 234, 243, 0.11); --rule-2: rgba(239, 234, 243, 0.2);
-    --sodium: #ff6a26; --sodium-text: #ff6a26; --focus-ring: #ff6a26;
-    --gain: #52cbbb; --loss: #ff4d63; --sky-1: #120f1a;
-    --bezel-1: #2c2833; --bezel-2: #0d0b11; --shade: rgba(0, 0, 0, 0.6);
-    --show-day: none; --show-dusk: block;
-  }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
@@ -154,23 +143,23 @@ p { margin: 0; }
 @media (max-width: 480px) { .nav .btn { display: none; } .brand .kufi { display: none; } }
 
 /* ---------------------------------------------------------------- hero */
-.hero { padding-top: clamp(40px, 7vw, 88px); position: relative; }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 40px; align-items: end; }
+.hero { position: relative; min-height: calc(100svh - 64px); display: flex; flex-direction: column; justify-content: center; padding-block: clamp(28px, 4vh, 56px) clamp(90px, 14vh, 150px); overflow: hidden; }
+.hero-grid { position: relative; z-index: 2; width: 100%; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 40px; align-items: center; }
 .hero h1 {
-  font-weight: 600; font-size: clamp(48px, 8.4vw, 118px); line-height: .94; letter-spacing: -.045em;
+  font-weight: 600; font-size: clamp(46px, min(6.4vw, 10.5vh), 96px); line-height: .96; letter-spacing: -.045em;
   margin-top: 22px;
 }
 .hero h1 .thin { font-weight: 300; color: var(--ink-2); }
 .hero .lead { margin-top: 26px; }
 .hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
 .hero-note { margin-top: 22px; font: 400 12.5px/1.5 var(--mono); color: var(--ink-3); }
-.horizon-band { position: relative; margin-top: clamp(-120px, -9vw, -40px); height: clamp(220px, 30vw, 400px); pointer-events: none; }
+.horizon-band { position: absolute; left: 0; right: 0; bottom: 0; height: clamp(120px, 20vh, 230px); z-index: 1; pointer-events: none; }
 .horizon-band canvas { width: 100%; height: 100%; display: block; }
-.hero-phone { justify-self: center; position: relative; z-index: 2; margin-bottom: clamp(-190px, -14vw, -70px); }
+.hero-phone { justify-self: center; align-self: center; position: relative; display: grid; place-items: center; }
+
 @media (max-width: 860px) {
-  .hero-grid { grid-template-columns: minmax(0, 1fr); }
-  .hero-phone { margin-bottom: -80px; }
-  .horizon-band { margin-top: -60px; }
+  .hero { min-height: 0; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
 }
 
 /* --------------------------------------------------------------- phone */
@@ -186,7 +175,7 @@ p { margin: 0; }
 .phone img.n { display: var(--show-dusk); }
 
 /* ------------------------------------------------------------- ledger */
-.ledger-sec { padding-block: clamp(150px, 16vw, 230px) 40px; }
+.ledger-sec { padding-block: clamp(80px, 9vw, 130px) clamp(56px, 7vw, 96px); border-top: 1px solid var(--rule); overflow: hidden; }
 .ledger-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 48px; align-items: start; }
 .ledger { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule-2); }
 .ledger li {
@@ -318,7 +307,7 @@ p { margin: 0; }
 .close .lead { margin: 22px auto 0; }
 .close .ctas { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px; margin-top: 32px; }
 .mail { font: 500 15px/1 var(--mono); letter-spacing: .02em; padding: 0 18px; height: 48px; display: inline-flex; align-items: center; border: 1px solid var(--rule-2); border-radius: 999px; }
-.close-band { height: clamp(180px, 24vw, 320px); margin-top: 40px; }
+.close-band { height: clamp(340px, 40vw, 580px); margin-top: 20px; overflow: hidden; }
 .close-band canvas { width: 100%; height: 100%; display: block; }
 
 footer { border-top: 1px solid var(--rule); padding-block: 48px 40px; font-size: 14px; color: var(--ink-2); }
@@ -331,6 +320,286 @@ footer { border-top: 1px solid var(--rule); padding-block: 48px 40px; font-size:
 .co b { color: var(--ink-2); font-weight: 500; }
 .base { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between; font: 400 12px/1.5 var(--mono); color: var(--ink-3); }
 @media (max-width: 760px) { .foot { grid-template-columns: 1fr 1fr; } .foot > div:first-child { grid-column: 1 / -1; } }
+
+
+/* ============================================================ motion + v2 */
+/* reveal: content rises in once as it scrolls into view (only with JS) */
+.js [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity .8s var(--ease), transform .9s var(--ease); transition-delay: var(--d, 0ms); }
+.js [data-reveal].in { opacity: 1; transform: none; }
+.js [data-reveal="phone"] { transform: translateY(60px) scale(.96); }
+.js [data-reveal="phone"].in { transform: none; }
+
+/* phones float and lean toward the pointer */
+.tilt { perspective: 1200px; display: grid; place-items: center; }
+.tilt > .lean { transform-style: preserve-3d; transition: transform .5s var(--ease); will-change: transform; }
+.bob { animation: bob 7s ease-in-out infinite; }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+.phone { position: relative; }
+.phone::after { /* a glint that crosses the glass now and then */
+  content: ""; position: absolute; inset: calc(var(--pw, 300px) * .02); border-radius: calc(var(--pw, 300px) * .12);
+  background: linear-gradient(105deg, transparent 38%, rgba(255,255,255,.22) 48%, transparent 58%) no-repeat;
+  background-size: 250% 100%; background-position: 160% 0; pointer-events: none; mix-blend-mode: soft-light;
+  animation: glint 9s ease-in-out infinite; animation-delay: var(--glint, 0s);
+}
+@keyframes glint { 0%, 70% { background-position: 160% 0; } 100% { background-position: -60% 0; } }
+
+/* hero: floating chips around the phone */
+.chip-float {
+  position: absolute; z-index: 3; display: inline-flex; align-items: center; gap: 10px; white-space: nowrap;
+  padding: 10px 14px 10px 10px; border-radius: 16px; background: color-mix(in srgb, var(--surface) 86%, transparent);
+  border: 1px solid var(--rule); box-shadow: 0 18px 40px -22px var(--shade); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  font: 500 13.5px/1.2 var(--ui); animation: bob 6s ease-in-out infinite; animation-delay: var(--bd, 0s);
+}
+.chip-float small { display: block; font: 500 10.5px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.chip-float .ic { width: 30px; height: 30px; flex: none; }
+.chip-float .icons { display: flex; }
+.chip-float .icons img { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--surface); margin-left: -8px; }
+.chip-float .icons img:first-child { margin-left: 0; }
+.chip-float .gain { color: var(--gain); font-family: var(--mono); font-size: 12.5px; }
+.hero-phone .c1 { left: -38%; top: 1%; }
+.hero-phone .c2 { right: -24%; top: 46%; --bd: -2s; }
+.hero-phone .c3 { left: -36%; bottom: 20%; --bd: -4s; }
+@media (max-width: 1100px) { .hero-phone .c1 { left: -20%; } .hero-phone .c2 { right: -10%; } .hero-phone .c3 { left: -22%; } }
+@media (max-width: 860px) { .hero-phone .c1 { left: -4%; } .hero-phone .c2 { right: -4%; } .hero-phone .c3 { display: none; } }
+
+/* ledger v2: a board of cards with the real marks */
+.board { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; margin-top: clamp(36px, 5vw, 56px); }
+.tile {
+  position: relative; grid-column: span 2; padding: 22px 22px 20px; border-radius: 22px; background: var(--surface);
+  border: 1px solid var(--rule); display: grid; align-content: space-between; gap: 22px; min-height: 196px; overflow: hidden;
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s var(--ease);
+}
+.tile:hover { transform: translateY(-4px); box-shadow: 0 26px 50px -30px var(--shade); border-color: var(--rule-2); }
+.tile.w3 { grid-column: span 3; } .tile.w4 { grid-column: span 4; }
+.tile .k { font: 500 11.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); display: flex; align-items: center; gap: 8px; }
+.tile .k::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--sodium); }
+.tile .big { font: 600 clamp(30px, 3.4vw, 46px)/1 var(--display); letter-spacing: -.04em; }
+.tile .v { font: 500 16.5px/1.4 var(--ui); }
+.tile .s { color: var(--ink-2); font-size: 14.5px; line-height: 1.45; }
+.logos { display: flex; flex-wrap: wrap; gap: 8px; }
+.logo-chip { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px 0 5px; border-radius: 999px; border: 1px solid var(--rule); background: var(--ground); font: 500 14px/1 var(--ui); transition: transform .25s var(--ease), border-color .25s; }
+.logo-chip:hover { transform: translateY(-2px); border-color: var(--rule-2); }
+.logo-chip img { width: 28px; height: 28px; border-radius: 50%; }
+.logo-chip .apple { color: var(--ink); width: 22px; height: 22px; margin-left: 4px; }
+.mark-big { display: flex; align-items: center; gap: 14px; }
+.mark-big img { width: 54px; height: 54px; border-radius: 16px; }
+.tokens-stack { display: flex; }
+.tokens-stack img { width: 40px; height: 40px; border-radius: 50%; border: 3px solid var(--surface); margin-left: -12px; transition: transform .3s var(--ease); }
+.tokens-stack img:first-child { margin-left: 0; }
+.tile:hover .tokens-stack img { transform: translateY(-4px); }
+.tile:hover .tokens-stack img:nth-child(2) { transition-delay: .04s; } .tile:hover .tokens-stack img:nth-child(3) { transition-delay: .08s; } .tile:hover .tokens-stack img:nth-child(4) { transition-delay: .12s; }
+@media (max-width: 1000px) { .board { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tile, .tile.w3, .tile.w4 { grid-column: span 1; } .tile.wide-m { grid-column: 1 / -1; } }
+@media (max-width: 560px) { .board { grid-template-columns: 1fr; } .tile.wide-m { grid-column: auto; } }
+
+/* the rail: every chain and partner, drifting by */
+.rail { margin-top: clamp(40px, 6vw, 72px); border-block: 1px solid var(--rule); overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.rail-track { display: flex; width: max-content; animation: rail 38s linear infinite; }
+.rail:hover .rail-track { animation-play-state: paused; }
+.rail-set { display: flex; align-items: center; gap: 44px; padding: 22px 22px; }
+.rail-item { display: inline-flex; align-items: center; gap: 12px; font: 500 19px/1 var(--display); letter-spacing: -.02em; color: var(--ink-2); white-space: nowrap; }
+.rail-item img { width: 34px; height: 34px; border-radius: 50%; }
+.rail-item .apple { width: 28px; height: 28px; color: var(--ink); }
+.rail-item i { font: normal 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+@keyframes rail { to { transform: translateX(-50%); } }
+
+/* wallet: the list on the right drives the phone */
+.screens { position: relative; }
+.screens .screen { position: absolute; inset: 0; margin: 0; opacity: 0; transform: translateY(18px) scale(.985); transition: opacity .55s var(--ease), transform .7s var(--ease); }
+.screens .screen.on { opacity: 1; transform: none; }
+.screens .screen img { width: 100%; height: 100%; object-fit: cover; }
+.switch .feat { position: relative; cursor: pointer; outline-offset: -2px; }
+.switch .feat h3, .switch .feat p, .switch .feat canvas { transition: opacity .35s var(--ease), color .35s var(--ease); }
+.switch .feat:not(.on) canvas { opacity: .55; }
+.switch .feat:not(.on) h3 { color: var(--ink-2); }
+.switch .feat:hover canvas, .switch .feat:hover h3 { opacity: 1; color: var(--ink); }
+.switch .feat .bar { position: absolute; left: 0; right: 24px; top: -1px; height: 2px; background: transparent; overflow: hidden; }
+.feats > .switch-feat:not(:nth-child(2n+1)) .bar { left: 24px; right: 24px; }
+.switch .feat.on .bar::after { content: ""; position: absolute; inset: 0; background: var(--sodium); transform-origin: left; animation: fill var(--dur, 6s) linear forwards; }
+.switch.held .feat.on .bar::after { animation: none; transform: none; }
+@keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.switch .feat .go { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--sodium-text); opacity: 0; transform: translateY(4px); transition: opacity .3s, transform .3s var(--ease); }
+.switch .feat.on .go { opacity: 1; transform: none; }
+.dots-nav { display: none; }
+@media (max-width: 860px) {
+  .switch .feats { order: -1; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .switch .feats > .feat { padding: 16px 14px 16px 0 !important; border-left: 0 !important; }
+  .switch .feats > .feat:nth-child(2n) { padding-left: 14px !important; border-left: 1px solid var(--rule) !important; }
+  .switch .feats > .feat:nth-child(2n) .bar { left: 14px; }
+  .switch .feat canvas { display: none; }
+  .switch .feat h3 { font-size: 17px; }
+  .switch .feat p { font-size: 13.5px; }
+}
+
+/* copy trading: a stage, the phone rising out of the horizon, the key facts floating */
+.copy-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
+.stage { position: relative; border-radius: 30px; background: var(--ground-2); border: 1px solid var(--rule); min-height: clamp(560px, 50vw, 660px); overflow: hidden; display: grid; place-items: end end; padding: 48px 8% 0 0; --art-ground: var(--ground-2); }
+.stage-art { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 46%; display: block; }
+.stage .tilt { position: relative; z-index: 1; margin-bottom: -18%; }
+.stage .phone { --pw: clamp(250px, 24vw, 310px); }
+.fcard {
+  position: absolute; z-index: 2; border-radius: 18px; background: color-mix(in srgb, var(--surface) 90%, transparent);
+  border: 1px solid var(--rule); box-shadow: 0 24px 50px -26px var(--shade); padding: 14px 16px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  animation: bob 6.5s ease-in-out infinite; animation-delay: var(--bd, 0s); min-width: 200px;
+}
+.fcard .lab { font: 500 10.5px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); display: flex; justify-content: space-between; gap: 12px; }
+.fcard .row { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 10px; font: 600 16px/1.2 var(--display); letter-spacing: -.01em; }
+.fcard .row .gain { font: 500 15px/1 var(--mono); color: var(--gain); }
+.fcard .tag { font: 500 10.5px/1 var(--mono); letter-spacing: .04em; color: var(--sodium-text); border: 1px solid color-mix(in srgb, var(--sodium) 60%, transparent); border-radius: 999px; padding: 4px 8px; }
+.fcard .meter { height: 6px; border-radius: 6px; background: var(--ground-2); margin-top: 12px; overflow: hidden; }
+.fcard .meter i { display: block; height: 100%; width: 0; background: var(--sodium); border-radius: 6px; transition: width 1.6s var(--ease) .3s; }
+.fcard.in-view .meter i { width: var(--w, 62%); }
+.fcard .sub { margin-top: 8px; font: 400 12px/1.4 var(--mono); color: var(--ink-3); }
+.fcard.stop { display: inline-flex; align-items: center; gap: 10px; min-width: 0; padding: 11px 16px; font: 500 14px/1 var(--ui); color: var(--loss); }
+.fcard.stop::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--loss); }
+.stage .f1 { left: 5%; top: 12%; }
+.stage .f2 { left: 9%; top: 38%; --bd: -2.2s; }
+.stage .f3 { left: 5%; top: 62%; --bd: -4s; }
+.copy-copy .h2 { margin-top: 18px; }
+.copy-copy .lead { margin-top: 20px; }
+@media (max-width: 960px) { .copy-grid { grid-template-columns: minmax(0, 1fr); } .stage { min-height: 560px; } }
+@media (max-width: 960px) { .stage { place-items: end center; padding-right: 0; } .stage .f1 { left: 4%; top: 6%; } .stage .f2 { left: auto; right: 4%; top: 26%; } .stage .f3 { left: 4%; top: 46%; } }
+@media (max-width: 520px) { .fcard { min-width: 0; padding: 11px 13px; } .fcard .row { font-size: 14.5px; } }
+
+/* trade pair: the second phone drifts with the scroll */
+.phones.pair .phone:nth-child(2) { margin-top: 64px; transform: translateY(var(--py, 0px)); }
+
+/* language picker */
+.lang { position: relative; }
+.lang > button { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--rule-2); background: transparent; color: var(--ink); font: 500 12px/1 var(--mono); letter-spacing: .08em; cursor: pointer; }
+.lang > button svg { width: 10px; height: 10px; transition: transform .2s; }
+.lang[data-open] > button svg { transform: rotate(180deg); }
+.lang ul { position: absolute; right: 0; top: calc(100% + 8px); margin: 0; padding: 6px; list-style: none; min-width: 168px; background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; box-shadow: 0 24px 50px -24px var(--shade); display: none; z-index: 40; }
+.nav .lang ul { display: none; gap: 0; }
+.nav .lang[data-open] ul { display: grid; }
+.lang li button { width: 100%; display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border: 0; border-radius: 10px; background: none; color: var(--ink); font: 500 14px/1 var(--ui); cursor: pointer; text-align: left; }
+.lang li button span { font: 500 11px/1 var(--mono); color: var(--ink-3); letter-spacing: .08em; }
+.lang li button:hover, .lang li button[aria-current="true"] { background: var(--ground-2); }
+@media (max-width: 920px) { .nav .lang { margin-left: auto; } .nav .mode { margin-left: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .bob, .chip-float, .fcard, .rail-track, .phone::after { animation: none !important; }
+  .js [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .switch .feat.on .bar::after { animation: none; transform: none; }
+}
+
+
+/* agent: one stage, the conversation plays out while the phone rises on the right */
+.agent-stage { position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(24px, 4vw, 56px); align-items: center;
+  border-radius: 30px; background: var(--ground-2); border: 1px solid var(--rule); overflow: hidden; padding: clamp(28px, 4vw, 56px); padding-bottom: 0; min-height: 640px; --art-ground: var(--ground-2); }
+.agent-stage .stage-art { height: 38%; }
+.agent-stage .chat { position: relative; z-index: 2; align-self: center; padding-bottom: clamp(28px, 4vw, 56px); max-width: 560px; }
+.agent-stage .card, .agent-stage .bubble { background: var(--surface); box-shadow: 0 20px 40px -28px var(--shade); }
+.agent-phone { position: relative; z-index: 1; align-self: end; display: grid; place-items: end center; margin-bottom: -14%; }
+.agent-phone .phone { --pw: clamp(250px, 23vw, 300px); }
+.typing { display: none; justify-self: start; gap: 5px; padding: 12px 14px; border-radius: 16px; background: var(--surface); border: 1px solid var(--rule); width: max-content; }
+.typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--ink-3); animation: typing 1s infinite ease-in-out; }
+.typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes typing { 0%, 80%, 100% { transform: translateY(0); opacity: .35; } 40% { transform: translateY(-4px); opacity: 1; } }
+.chat.seq .tool::before { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--rule-2); border-top-color: var(--sodium); background: none; animation: spin .8s linear infinite; }
+.chat.seq .tool.done::before { animation: none; width: 4px; height: 8px; border-radius: 0; border: solid var(--gain); border-width: 0 1.6px 1.6px 0; transform: translate(4px, -2px) rotate(45deg); margin-right: 6px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.js .chat.seq > :not(.typing) { opacity: 0; transform: translateY(14px); transition: opacity .55s var(--ease), transform .6s var(--ease); }
+.js .chat.seq > .bubble { transform: translate(24px, 6px); }
+.js .chat.seq > .on { opacity: 1 !important; transform: none !important; }
+.chat.seq .typing.on { display: inline-flex; }
+.chat.seq .card .row .dots { transform-origin: left; transform: translateY(-4px) scaleX(0); transition: transform .9s var(--ease) .25s; }
+.chat.seq .card.on .row .dots { transform: translateY(-4px) scaleX(1); }
+.chat.seq .card .row .n { opacity: 0; transition: opacity .5s .7s; }
+.chat.seq .card.on .row .n { opacity: 1; }
+@media (max-width: 860px) {
+  .agent-stage { grid-template-columns: minmax(0, 1fr); padding: 24px 18px 0; }
+  .agent-phone { margin-bottom: -22%; }
+}
+
+/* safety: four cards, each drawing in its own frame */
+#safety .feats.four { gap: 14px; border-top: 0; }
+#safety .feats.four > .feat { padding: 14px 14px 22px !important; border: 1px solid var(--rule) !important; border-radius: 22px; background: var(--surface);
+  --art-ground: var(--ground-2); transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s; }
+#safety .feats.four > .feat:hover { transform: translateY(-5px); box-shadow: 0 26px 50px -30px var(--shade); border-color: var(--rule-2) !important; }
+#safety .feat canvas { height: 150px; border-radius: 14px; background: var(--ground-2); margin-bottom: 14px; }
+#safety .feat h3, #safety .feat p { padding-inline: 6px; }
+
+/* steps: centred under each phone */
+.step { justify-items: center; text-align: center; }
+.step .num { width: 100%; justify-content: center; }
+.step .num::before { content: ""; flex: 1; height: 1px; background: var(--rule-2); }
+.step p { max-width: 30ch; }
+.step .phone { transition: transform .45s var(--ease), box-shadow .45s var(--ease); }
+.step:hover .phone { transform: translateY(-8px); box-shadow: 0 50px 80px -40px var(--shade); }
+
+/* closing: the sun rises, and glows while it is up */
+.close-band { position: relative; }
+.close-band canvas { position: relative; z-index: 1; }
+.sunglow { position: absolute; left: 50%; top: 4%; width: min(70vw, 760px); aspect-ratio: 1; transform: translate(-50%, -30%) scale(.6); border-radius: 50%; z-index: 0; pointer-events: none;
+  background: radial-gradient(circle, color-mix(in srgb, var(--sodium) 34%, transparent) 0%, color-mix(in srgb, var(--sodium) 12%, transparent) 30%, transparent 62%);
+  opacity: 0; transition: opacity 2.4s var(--ease), transform 3.2s var(--ease); }
+.close-band.risen .sunglow { opacity: 1; transform: translate(-50%, -30%) scale(1); animation: sunpulse 6s ease-in-out 3.2s infinite; }
+@keyframes sunpulse { 0%, 100% { opacity: 1; } 50% { opacity: .62; } }
+@media (prefers-reduced-motion: reduce) { .close-band .sunglow { opacity: 1; transform: translate(-50%, -30%) scale(1); } .typing i, .chat.seq .tool::before { animation: none !important; } }
+
+
+/* hero v3: orbiting marks, a second phone, coins lifting off the sun, stats */
+.hero-stats { list-style: none; margin: 28px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0; border-top: 1px solid var(--rule); max-width: 620px; }
+.hero-stats li { flex: 1 1 0; min-width: 150px; padding: 14px 18px 0 0; display: grid; gap: 4px; }
+.hero-stats li + li { padding-left: 18px; border-left: 1px solid var(--rule); }
+.hero-stats b { font: 600 clamp(26px, 2.6vw, 34px)/1 var(--display); letter-spacing: -.03em; }
+.hero-stats span { font: 400 13px/1.35 var(--ui); color: var(--ink-2); }
+.hero .hero-note { margin-top: 18px; }
+.hero-grid > div:first-child { position: relative; z-index: 3; }
+.hero .ctas { margin-top: 26px; }
+.hero-phone > .tilt { position: relative; z-index: 2; }
+.hero-phone { transform: translate(calc(var(--mx, 0) * -6px), calc(var(--my, 0) * -6px)); transition: transform .6s var(--ease); }
+.orbit { position: absolute; left: 50%; top: 50%; width: calc(var(--orb, 560px)); aspect-ratio: 1; translate: -50% -50%; z-index: 0; pointer-events: none;
+  transform: translate(calc(var(--mx, 0) * 14px), calc(var(--my, 0) * 14px)); transition: transform .8s var(--ease); --orb: min(46vw, 600px); }
+.orbit .ring { position: absolute; inset: 0; border-radius: 50%; border: 1px dashed var(--rule-2); animation: orbit 60s linear infinite; }
+.orbit .ring.r2 { inset: 17%; animation-duration: 42s; animation-direction: reverse; border-style: solid; border-color: var(--rule); }
+.orbit .ring span { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform: rotate(var(--a)) translateY(calc(var(--orb) * -.5)); }
+.orbit .ring.r2 span { transform: rotate(var(--a)) translateY(calc(var(--orb) * -.33)); }
+.orbit .ring img { position: absolute; width: 40px; height: 40px; left: -20px; top: -20px; border-radius: 50%; box-shadow: 0 10px 22px -10px var(--shade); background: var(--surface);
+  animation: orbit 60s linear infinite reverse; }
+.orbit .ring.r2 img { width: 32px; height: 32px; left: -16px; top: -16px; animation-duration: 42s; animation-direction: normal; }
+@keyframes orbit { to { transform: rotate(360deg); } }
+.phone-back { position: absolute; z-index: 1; left: 50%; top: 50%; translate: -100% -40%; rotate: -9deg; opacity: .9; filter: saturate(.9);
+  transform: translate(calc(var(--mx, 0) * 10px), calc(var(--my, 0) * 8px)); transition: transform .7s var(--ease); }
+.phone-back .phone { --pw: calc(var(--hero-pw) * .82); box-shadow: 0 40px 70px -40px var(--shade); }
+.hero-phone .phone { --hero-pw: min(24vw, 310px, calc((100svh - 64px - clamp(28px, 4vh, 56px) - clamp(40px, 7vh, 80px)) * 0.4618)); }
+.hero-phone > .tilt .phone { --pw: var(--hero-pw); }
+.hero-sky { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.hero-glow { top: auto; bottom: clamp(60px, 10vh, 120px); left: 56%; width: min(60vw, 640px); transform: translate(-50%, 50%) scale(1); opacity: .85; animation: sunpulse 6s ease-in-out infinite; }
+.coin { position: absolute; left: var(--x); bottom: clamp(70px, 11vh, 130px); width: calc(30px * var(--s, 1)); height: calc(30px * var(--s, 1)); border-radius: 50%; opacity: 0;
+  animation: lift var(--dur, 10s) linear infinite; animation-delay: var(--dl, 0s); box-shadow: 0 8px 18px -10px var(--shade); }
+@keyframes lift {
+  0% { transform: translate(0, 20px) scale(.6) rotate(0deg); opacity: 0; }
+  12% { opacity: .95; }
+  50% { transform: translate(-26px, -32vh) scale(1) rotate(160deg); }
+  80% { opacity: .7; }
+  100% { transform: translate(18px, -62vh) scale(.85) rotate(320deg); opacity: 0; }
+}
+@media (max-width: 1100px) { .phone-back { display: none; } }
+@media (max-width: 860px) { .orbit { --orb: min(92vw, 460px); } .hero-phone > .tilt .phone { --pw: min(72vw, 300px); } .hero-stats li { min-width: 0; padding-right: 10px; } .hero-stats li + li { padding-left: 12px; } .coin { display: none; } }
+@media (prefers-reduced-motion: reduce) { .orbit .ring, .orbit .ring img, .coin, .hero-glow { animation: none !important; } .coin { display: none; } }
+
+
+/* closing: phones rise out of the dunes on either side of the sun, coins lift off it */
+.close-phones { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.cp { position: absolute; bottom: -4%; translate: -50% 0; transition: transform 1.8s var(--ease), opacity 1.2s var(--ease); opacity: 0; }
+.cp .phone { --pw: clamp(150px, 15vw, 230px); }
+.cp-l { left: 31%; transform: translateY(70%) rotate(-8deg); transition-delay: .5s; }
+.cp-r { left: 69%; transform: translateY(70%) rotate(8deg); transition-delay: .7s; }
+.cp-ll { left: 13%; transform: translateY(80%) rotate(-16deg); transition-delay: .9s; }
+.cp-rr { left: 87%; transform: translateY(80%) rotate(16deg); transition-delay: 1.1s; }
+.cp-ll .phone, .cp-rr .phone { --pw: clamp(120px, 12vw, 190px); }
+.close-band.risen .cp { opacity: 1; }
+.close-band.risen .cp-l { transform: translateY(0) rotate(-8deg); }
+.close-band.risen .cp-r { transform: translateY(0) rotate(8deg); }
+.close-band.risen .cp-ll { transform: translateY(14%) rotate(-16deg); }
+.close-band.risen .cp-rr { transform: translateY(14%) rotate(16deg); }
+.close-phones .coin { bottom: 34%; }
+.close-band:not(.risen) .coin { animation-play-state: paused; opacity: 0; }
+.sunglow { top: auto !important; bottom: 34%; transform: translate(-50%, 50%) scale(.6) !important; }
+.close-band.risen .sunglow { transform: translate(-50%, 50%) scale(1) !important; }
+@media (max-width: 760px) { .cp-ll, .cp-rr { display: none; } .cp-l { left: 22%; } .cp-r { left: 78%; } .close-phones .coin { display: none; } }
+@media (prefers-reduced-motion: reduce) { .cp { opacity: 1; transition: none; } .close-band .cp-l { transform: rotate(-8deg); } .close-band .cp-r { transform: rotate(8deg); } .close-band .cp-ll { transform: translateY(14%) rotate(-16deg); } .close-band .cp-rr { transform: translateY(14%) rotate(16deg); } }
 
 /* drawings breathe on hover; the hero breathes while it is on screen */
 @media (prefers-reduced-motion: reduce) { body { transition: none; } .btn { transition: none; } }
@@ -350,6 +619,16 @@ footer { border-top: 1px solid var(--rule); padding-block: 48px 40px; font-size:
       <li><a href="#safety">Защита</a></li>
       <li><a href="#faq">Вопросы</a></li>
     </ul>
+    <div class="lang" id="lang">
+      <button type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Язык"><span id="lang-code">RU</span><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5l3 3 3-3"/></svg></button>
+      <ul role="listbox" aria-label="Язык">
+        <li><button type="button" data-lang="ru">Русский<span>RU</span></button></li>
+        <li><button type="button" data-lang="kk">Қазақша<span>KK</span></button></li>
+        <li><button type="button" data-lang="ky">Кыргызча<span>KY</span></button></li>
+        <li><button type="button" data-lang="uz">Oʻzbekcha<span>UZ</span></button></li>
+        <li><button type="button" data-lang="en">English<span>EN</span></button></li>
+      </ul>
+    </div>
     <button class="mode" id="mode" type="button" aria-label="Переключить оформление"><span class="disc" aria-hidden="true"></span><span id="mode-name">День</span></button>
     <a class="btn btn-ink" href="#start">Как начать</a>
   </div>
@@ -358,7 +637,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 48px 40px; font-size:
 <main id="top">
   <section class="hero" aria-labelledby="hero-h">
     <div class="wrap hero-grid">
-      <div>
+      <div data-reveal>
         <p class="kicker"><span class="rules" aria-hidden="true"><i></i><i></i><i></i></span>Кошелёк · Торговля · ИИ-агент</p>
         <h1 id="hero-h">Все активы.<br><span class="thin">Один кошелёк.</span></h1>
         <p class="lead">Zifra хранит криптовалюту на вашем телефоне, торгует перпами, акциями и прогнозами и отвечает на вопросы о ваших деньгах обычными словами. Ключи остаются у вас.</p>
@@ -367,33 +646,84 @@ footer { border-top: 1px solid var(--rule); padding-block: 48px 40px; font-size:
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
           <a class="btn btn-ghost" href="#wallet">Что внутри</a>
         </div>
+        <ul class="hero-stats">
+          <li><b>5</b><span>сетей в одном балансе</span></li>
+          <li><b>40×</b><span>плечо на перпах Hyperliquid</span></li>
+          <li><b>0</b><span>копий ваших ключей у Zifra</span></li>
+        </ul>
         <p class="hero-note">Скоро в App Store · ранний доступ</p>
       </div>
-      <div class="hero-phone">
-        <div class="phone" style="--pw: clamp(240px, 24vw, 310px)"><div class="scr">
+      <div class="hero-phone" data-reveal="phone" style="--d:150ms">
+        <div class="orbit" aria-hidden="true"><div class="ring"><span style="--a:0deg"><img src="/icons/ethereum.svg" alt=""></span><span style="--a:72deg"><img src="/icons/base.svg" alt=""></span><span style="--a:144deg"><img src="/icons/usdc.svg" alt=""></span><span style="--a:216deg"><img src="/icons/bitcoin.svg" alt=""></span><span style="--a:288deg"><img src="/icons/hyperliquid.svg" alt=""></span></div><div class="ring r2"><span style="--a:36deg"><img src="/icons/arbitrum.svg" alt=""></span><span style="--a:156deg"><img src="/icons/optimism.svg" alt=""></span><span style="--a:276deg"><img src="/icons/sol.svg" alt=""></span></div></div>
+        <div class="phone-back" aria-hidden="true"><div class="phone"><div class="scr"><img class="d" src="/img/trade-day.jpg" alt=""><img class="n" src="/img/trade-dusk.jpg" alt=""></div></div></div>
+        <div class="tilt"><div class="lean"><div class="bob"><div class="phone"><div class="scr">
           <img class="d" src="/img/home-day.jpg" alt="Главный экран Zifra: общий баланс 12 480,36 $, кнопки обмена, получения, отправки и покупки, список токенов">
           <img class="n" src="/img/home-dusk.jpg" alt="Главный экран Zifra в оформлении «Сумерки»">
-        </div></div>
+        </div></div></div></div></div>
+        <div class="chip-float c1" aria-hidden="true"><span class="icons"><img src="/icons/ethereum.svg" alt=""><img src="/icons/base.svg" alt=""><img src="/icons/arbitrum.svg" alt=""><img src="/icons/optimism.svg" alt=""><img src="/icons/bitcoin.svg" alt=""></span><span><small>Сети</small>Один баланс на все</span></div>
+        <div class="chip-float c2" aria-hidden="true"><img class="ic" src="/icons/hyperliquid.svg" alt=""><span><small>Hyperliquid</small>Перпы до 40×</span></div>
+        <div class="chip-float c3" aria-hidden="true"><img class="ic" src="/icons/eth.svg" alt=""><span><small>ETH · Base</small>5 984,20 $ <span class="gain">+2,4%</span></span></div>
       </div>
     </div>
-    <div class="horizon-band"><canvas data-art="horizon" data-args='{"sx":0.2,"sy":0.4,"base":0.5,"seed":7}' data-live aria-hidden="true"></canvas></div>
+    <div class="hero-sky" aria-hidden="true"><span class="sunglow hero-glow"></span><img class="coin" style="--x:50%;--dl:0s;--dur:9s" src="/icons/eth.svg" alt=""><img class="coin" style="--x:60%;--dl:-3s;--dur:11s" src="/icons/usdc.svg" alt=""><img class="coin" style="--x:54%;--dl:-6s;--dur:10s" src="/icons/btc.svg" alt=""><img class="coin" style="--x:63%;--dl:-1.5s;--dur:12s;--s:.7" src="/icons/sol.svg" alt=""><img class="coin" style="--x:47%;--dl:-8s;--dur:13s;--s:.6" src="/icons/usdt.svg" alt=""></div>
+    <div class="horizon-band"><canvas data-art="horizon" data-args='{"sx":0.56,"sy":0.42,"base":0.5,"seed":7}' data-live aria-hidden="true"></canvas></div>
   </section>
 
   <section class="ledger-sec" aria-labelledby="ledger-h">
-    <div class="wrap ledger-grid">
-      <div>
-        <p class="kicker"><span class="rules" aria-hidden="true"><i></i><i></i><i></i></span>Коротко</p>
-        <h2 id="ledger-h" class="h2" style="margin-top:18px">Всё, что важно знать до установки.</h2>
+    <div class="wrap">
+      <div class="sec-head" style="margin-bottom:0">
+        <div data-reveal>
+          <p class="kicker"><span class="rules" aria-hidden="true"><i></i><i></i><i></i></span>Коротко</p>
+          <h2 id="ledger-h" class="h2">Всё, что важно знать до установки.</h2>
+        </div>
+        <p class="lead" data-reveal style="--d:100ms">Сети, рынки и способы входа, с которыми работает Zifra. Ключи при этом остаются на вашем телефоне.</p>
       </div>
-      <ul class="ledger">
-        <li><span class="k">Хранение</span><span class="dots"></span><span class="v">некастодиальное, ключи на телефоне</span></li>
-        <li><span class="k">Вход</span><span class="dots"></span><span class="v">Apple, Google или секретная фраза</span></li>
-        <li><span class="k">Сети</span><span class="dots"></span><span class="v">Ethereum, Base, Arbitrum, Optimism, Bitcoin</span></li>
-        <li><span class="k">Перпы</span><span class="dots"></span><span class="v">Hyperliquid, плечо до 40×</span></li>
-        <li><span class="k">Обмен</span><span class="dots"></span><span class="v">комиссию можно платить любым токеном</span></li>
-        <li><span class="k">Документы</span><span class="dots"></span><span class="v">не нужны для базового использования</span></li>
-        <li><span class="k">Оформление</span><span class="dots"></span><span class="v">День и Сумерки</span></li>
-      </ul>
+      <div class="board">
+        <article class="tile w4 wide-m" data-reveal>
+          <p class="k">Сети</p>
+          <div class="logos">
+            <span class="logo-chip"><img src="/icons/ethereum.svg" alt="">Ethereum</span>
+            <span class="logo-chip"><img src="/icons/base.svg" alt="">Base</span>
+            <span class="logo-chip"><img src="/icons/arbitrum.svg" alt="">Arbitrum</span>
+            <span class="logo-chip"><img src="/icons/optimism.svg" alt="">Optimism</span>
+            <span class="logo-chip"><img src="/icons/bitcoin.svg" alt="">Bitcoin</span>
+          </div>
+          <p class="s">Баланс по всем сетям сведён в одну цифру. Свои RPC-узлы можно добавить в настройках.</p>
+        </article>
+        <article class="tile" data-reveal style="--d:80ms">
+          <p class="k">Хранение</p>
+          <p class="big">0 копий</p>
+          <p class="s">Некастодиальный кошелёк: ключи только на телефоне, у Zifra их нет.</p>
+        </article>
+        <article class="tile w3" data-reveal>
+          <p class="k">Перпы</p>
+          <div class="mark-big"><img src="/icons/hyperliquid.svg" alt=""><div><p class="v">Hyperliquid</p><p class="big">до 40×</p></div></div>
+          <p class="s">Лонг и шорт прямо из кошелька.</p>
+        </article>
+        <article class="tile w3" data-reveal style="--d:80ms">
+          <p class="k">Прогнозы</p>
+          <div class="mark-big"><img src="/icons/polymarket.svg" alt=""><div><p class="v">Polymarket</p><p class="big">события</p></div></div>
+          <p class="s">Ставки на исходы событий в той же вкладке «Торговля».</p>
+        </article>
+        <article class="tile" data-reveal>
+          <p class="k">Вход</p>
+          <div class="logos"><span class="logo-chip"><svg class="apple" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>Apple</span><span class="logo-chip"><img src="/icons/google.svg" alt="" style="border-radius:0;width:20px;height:20px;margin-left:6px">Google</span></div>
+          <p class="s">Или новая секретная фраза.</p>
+        </article>
+        <article class="tile" data-reveal style="--d:80ms">
+          <p class="k">Комиссия</p>
+          <div class="tokens-stack"><img src="/icons/eth.svg" alt=""><img src="/icons/usdc.svg" alt=""><img src="/icons/usdt.svg" alt=""><img src="/icons/btc.svg" alt=""></div>
+          <p class="s">При обмене комиссию можно платить любым токеном из кошелька.</p>
+        </article>
+        <article class="tile" data-reveal style="--d:160ms">
+          <p class="k">Документы</p>
+          <p class="big">не нужны</p>
+          <p class="s">Для базового использования. Оформление «День» и «Сумерки».</p>
+        </article>
+      </div>
+    </div>
+    <div class="rail" aria-label="Сети и партнёры">
+      <div class="rail-track"><div class="rail-set"><span class="rail-item"><img src="/icons/ethereum.svg" alt="">Ethereum<i>сеть</i></span><span class="rail-item"><img src="/icons/base.svg" alt="">Base<i>сеть</i></span><span class="rail-item"><img src="/icons/arbitrum.svg" alt="">Arbitrum<i>сеть</i></span><span class="rail-item"><img src="/icons/optimism.svg" alt="">Optimism<i>сеть</i></span><span class="rail-item"><img src="/icons/bitcoin.svg" alt="">Bitcoin<i>сеть</i></span><span class="rail-item"><img src="/icons/hyperliquid.svg" alt="">Hyperliquid<i>перпы</i></span><span class="rail-item"><img src="/icons/polymarket.svg" alt="">Polymarket<i>прогнозы</i></span><span class="rail-item"><img src="/icons/usdc.svg" alt="">USDC<i>стейблкоин</i></span><span class="rail-item"><img src="/icons/usdt.svg" alt="">USDT<i>стейблкоин</i></span><span class="rail-item"><img src="/icons/google.svg" alt="">Google<i>вход</i></span><span class="rail-item"><svg class="apple" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>Apple<i>вход</i></span></div><div class="rail-set" aria-hidden="true"><span class="rail-item"><img src="/icons/ethereum.svg" alt="">Ethereum<i>сеть</i></span><span class="rail-item"><img src="/icons/base.svg" alt="">Base<i>сеть</i></span><span class="rail-item"><img src="/icons/arbitrum.svg" alt="">Arbitrum<i>сеть</i></span><span class="rail-item"><img src="/icons/optimism.svg" alt="">Optimism<i>сеть</i></span><span class="rail-item"><img src="/icons/bitcoin.svg" alt="">Bitcoin<i>сеть</i></span><span class="rail-item"><img src="/icons/hyperliquid.svg" alt="">Hyperliquid<i>перпы</i></span><span class="rail-item"><img src="/icons/polymarket.svg" alt="">Polymarket<i>прогнозы</i></span><span class="rail-item"><img src="/icons/usdc.svg" alt="">USDC<i>стейблкоин</i></span><span class="rail-item"><img src="/icons/usdt.svg" alt="">USDT<i>стейблкоин</i></span><span class="rail-item"><img src="/icons/google.svg" alt="">Google<i>вход</i></span><span class="rail-item"><svg class="apple" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>Apple<i>вход</i></span></div></div>
     </div>
   </section>
 
@@ -406,18 +736,20 @@ footer { border-top: 1px solid var(--rule); padding-block: 48px 40px; font-size:
         </div>
         <p class="lead">Баланс по всем сетям сведён в одну цифру. Под ней четыре действия, а у каждого перевода видно сеть и комиссию до отправки, хеш и статус после.</p>
       </div>
-      <div class="split">
-        <div class="phones">
-          <div class="phone" style="--pw: 300px"><div class="scr">
-            <img class="d" src="/img/receive-day.jpg" alt="Окно «Получить»: адрес кошелька в сети Base и кнопка «Скопировать адрес»" loading="lazy">
-            <img class="n" src="/img/receive-dusk.jpg" alt="Окно «Получить» в оформлении «Сумерки»" loading="lazy">
-          </div></div>
+      <div class="split switch" id="wallet-switch">
+        <div class="phones" data-reveal="phone">
+          <div class="tilt"><div class="lean"><div class="phone" style="--pw: 300px; --glint: -3s"><div class="scr screens">
+            <figure class="screen on" data-screen="receive"><img class="d" src="/img/receive-day.jpg" alt="Окно «Получить»: адрес кошелька в сети Base и кнопка «Скопировать адрес»"><img class="n" src="/img/receive-dusk.jpg" alt="Окно «Получить» в оформлении «Сумерки»" loading="lazy"></figure>
+            <figure class="screen" data-screen="send"><img class="d" src="/img/send-day.jpg" alt="Экран «Отправить ETH»: сумма 150 $, получатель dune.eth, комиссия сети" loading="lazy"><img class="n" src="/img/send-dusk.jpg" alt="Экран «Отправить ETH» в оформлении «Сумерки»" loading="lazy"></figure>
+            <figure class="screen" data-screen="swap"><img class="d" src="/img/swap-day.jpg" alt="Экран обмена: покупка ETH за USDC, сумма 1 049,87 $" loading="lazy"><img class="n" src="/img/swap-dusk.jpg" alt="Экран обмена в оформлении «Сумерки»" loading="lazy"></figure>
+            <figure class="screen" data-screen="home"><img class="d" src="/img/home-day.jpg" alt="Главный экран: общий баланс по всем сетям и список токенов" loading="lazy"><img class="n" src="/img/home-dusk.jpg" alt="Главный экран в оформлении «Сумерки»" loading="lazy"></figure>
+          </div></div></div></div>
         </div>
-        <div class="feats">
-          <article class="feat"><canvas data-art="received" aria-hidden="true"></canvas><h3>Получить</h3><p>Адрес и сеть в одном окне. Там же написано, активы какой сети можно присылать на этот адрес.</p></article>
-          <article class="feat"><canvas data-art="plane" aria-hidden="true"></canvas><h3>Отправить</h3><p>На адрес или имя вроде dune.eth. Сумму можно ввести в долларах или в монете.</p></article>
-          <article class="feat"><canvas data-art="swap" aria-hidden="true"></canvas><h3>Обмен без биржи</h3><p>Монеты меняются прямо в кошельке. Комиссию можно платить любым токеном, который у вас есть.</p></article>
-          <article class="feat"><canvas data-art="debit" aria-hidden="true"></canvas><h3>Купить картой</h3><p>Платёж проводит Mercuryo. Zifra не видит данные карты и не хранит их.</p></article>
+        <div class="feats" role="tablist" aria-label="Что умеет кошелёк">
+          <article class="feat switch-feat on" role="tab" tabindex="0" aria-selected="true" data-target="receive" data-reveal><span class="bar" aria-hidden="true"></span><canvas data-art="received" aria-hidden="true"></canvas><h3>Получить</h3><p>Адрес и сеть в одном окне. Там же написано, активы какой сети можно присылать на этот адрес.</p></article>
+          <article class="feat switch-feat" role="tab" tabindex="-1" aria-selected="false" data-target="send" data-reveal style="--d:80ms"><span class="bar" aria-hidden="true"></span><canvas data-art="plane" aria-hidden="true"></canvas><h3>Отправить</h3><p>На адрес или имя вроде dune.eth. Сумму можно ввести в долларах или в монете.</p></article>
+          <article class="feat switch-feat" role="tab" tabindex="-1" aria-selected="false" data-target="swap" data-reveal style="--d:160ms"><span class="bar" aria-hidden="true"></span><canvas data-art="swap" aria-hidden="true"></canvas><h3>Обмен без биржи</h3><p>Монеты меняются прямо в кошельке. Комиссию можно платить любым токеном, который у вас есть.</p></article>
+          <article class="feat switch-feat" role="tab" tabindex="-1" aria-selected="false" data-target="home" data-reveal style="--d:240ms"><span class="bar" aria-hidden="true"></span><canvas data-art="stack" aria-hidden="true"></canvas><h3>Один баланс</h3><p>Монеты из всех сетей собраны на главном экране в одну сумму, у каждой видно сеть и изменение за день.</p></article>
         </div>
       </div>
     </div>
@@ -456,17 +788,21 @@ footer { border-top: 1px solid var(--rule); padding-block: 48px 40px; font-size:
   </section>
 
   <section class="sec" id="copy" aria-labelledby="copy-h">
-    <div class="wrap split">
-      <div class="phones">
-        <div class="phone" style="--pw: 300px"><div class="scr">
+    <div class="wrap copy-grid">
+      <div class="stage" data-reveal>
+        <canvas class="stage-art" data-art="horizon" data-args='{"sx":0.35,"sy":0.3,"base":0.55,"seed":11}' aria-hidden="true"></canvas>
+        <div class="tilt"><div class="lean"><div class="phone" style="--glint: -5s"><div class="scr">
           <img class="d" src="/img/copy-day.jpg" alt="Экран «Копирование спота»: трейдеры, которых вы копируете, и список трейдеров за 30 дней" loading="lazy">
           <img class="n" src="/img/copy-dusk.jpg" alt="Экран «Копирование спота» в оформлении «Сумерки»" loading="lazy">
-        </div></div>
+        </div></div></div></div>
+        <div class="fcard f1" aria-hidden="true"><p class="lab"><span>Вы копируете</span><span class="tag">копируется</span></p><p class="row"><span>Кит с Base</span><span class="gain">+28,4%</span></p><p class="sub">62% прибыльных · 184 сделки</p></div>
+        <div class="fcard f2" aria-hidden="true" style="--w:68%"><p class="lab"><span>Бюджет</span><span>600 $</span></p><div class="meter"><i></i></div><p class="sub">Больше этой суммы не тронет</p></div>
+        <div class="fcard f3 stop" aria-hidden="true">Остановить все</div>
       </div>
-      <div>
+      <div class="copy-copy" data-reveal style="--d:120ms">
         <p class="kicker"><span class="rules" aria-hidden="true"><i></i><i></i><i></i></span>Копитрейдинг</p>
-        <h2 id="copy-h" class="h2" style="margin-top:18px">Повторяйте сделки тех, за кем следите.</h2>
-        <p class="lead" style="margin-top:20px">Выберите трейдера по результатам за 7 дней, 30 дней или всё время, задайте бюджет, и его следующие сделки повторятся в вашем кошельке в пределах этого бюджета.</p>
+        <h2 id="copy-h" class="h2">Повторяйте сделки тех, за кем следите.</h2>
+        <p class="lead">Выберите трейдера по результатам за 7 дней, 30 дней или всё время, задайте бюджет, и его следующие сделки повторятся в вашем кошельке в пределах этого бюджета.</p>
         <ul class="points">
           <li><span class="k">Бюджет</span><span class="v"><b>Вы решаете, сколько можно использовать.</b> Больше этой суммы копирование не тронет.</span></li>
           <li><span class="k">Средства</span><span class="v"><b>Остаются в вашем кошельке.</b> Трейдер не получает ни ключей, ни доступа.</span></li>
@@ -486,16 +822,12 @@ footer { border-top: 1px solid var(--rule); padding-block: 48px 40px; font-size:
         </div>
         <p class="lead">Агент читает кошелёк, рынок и сети. Он сводит баланс, объясняет, что произошло, и предлагает следующий шаг. Решение всегда за вами.</p>
       </div>
-      <div class="split rev">
-        <div class="phones">
-          <div class="phone" style="--pw: 300px"><div class="scr">
-            <img class="d" src="/img/chat-day.jpg" alt="Вкладка «Чат» с ИИ-агентом Zifra" loading="lazy">
-            <img class="n" src="/img/chat-dusk.jpg" alt="Вкладка «Чат» в оформлении «Сумерки»" loading="lazy">
-          </div></div>
-        </div>
-        <div class="chat" aria-label="Пример разговора с агентом">
+      <div class="agent-stage" data-reveal>
+        <canvas class="stage-art" data-art="horizon" data-args='{"sx":0.82,"sy":0.55,"base":0.6,"seed":19}' aria-hidden="true"></canvas>
+        <div class="chat seq" aria-label="Пример разговора с агентом">
           <span class="example-tag">Пример разговора</span>
           <p class="bubble">Сколько стоит кошелёк по всем сетям?</p>
+          <p class="typing" aria-hidden="true"><i></i><i></i><i></i></p>
           <p class="tool">3 инструмента · 2,4 с</p>
           <div class="card">
             <p class="lab"><span>Обзор кошелька</span><span>wallet_overview</span></p>
@@ -505,6 +837,12 @@ footer { border-top: 1px solid var(--rule); padding-block: 48px 40px; font-size:
           </div>
           <p class="answer">Почти половина стоимости держится в ETH на сети Base. Стейблкоинов хватит на комиссии примерно на год.</p>
           <p class="disclaim">Агент не даёт инвестиционных советов и может ошибаться. Решения принимаете вы.</p>
+        </div>
+        <div class="agent-phone">
+          <div class="tilt"><div class="lean"><div class="bob"><div class="phone" style="--glint: -1.5s"><div class="scr">
+            <img class="d" src="/img/chat-day.jpg" alt="Вкладка «Чат» с ИИ-агентом Zifra" loading="lazy">
+            <img class="n" src="/img/chat-dusk.jpg" alt="Вкладка «Чат» в оформлении «Сумерки»" loading="lazy">
+          </div></div></div></div></div>
         </div>
       </div>
     </div>
@@ -554,7 +892,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 48px 40px; font-size:
             <img class="n" src="/img/receive-dusk.jpg" alt="Окно «Получить» в оформлении «Сумерки»" loading="lazy">
           </div></div>
           <h3>Пополните</h3>
-          <p>Получите перевод на свой адрес или купите криптовалюту картой прямо в приложении.</p>
+          <p>Получите перевод на свой адрес из другого кошелька или с биржи.</p>
         </li>
         <li class="step">
           <span class="num">ШАГ 3</span>
@@ -586,7 +924,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 48px 40px; font-size:
         <details><summary>Как работает копитрейдинг?<span class="pm" aria-hidden="true"></span></summary>
           <p class="a">Вы выбираете трейдера и задаёте бюджет. Его следующие сделки повторяются в вашем кошельке в пределах бюджета. Средства и ключи остаются у вас, а копирование можно остановить в любой момент. Убыточные сделки повторяются так же, как прибыльные.</p></details>
         <details><summary>Нужно ли подтверждать личность?<span class="pm" aria-hidden="true"></span></summary>
-          <p class="a">Для базового использования нет: создайте кошелёк и начните. Покупка криптовалюты картой проходит через Mercuryo, и у него могут быть свои требования.</p></details>
+          <p class="a">Нет: создайте кошелёк и начните. Документы не нужны.</p></details>
         <details><summary>Когда можно установить?<span class="pm" aria-hidden="true"></span></summary>
           <p class="a">Zifra готовится к запуску в App Store. Напишите на hi@zifrovoy.com, и мы сообщим, когда приложение будет доступно.</p></details>
       </div>
@@ -603,7 +941,15 @@ footer { border-top: 1px solid var(--rule); padding-block: 48px 40px; font-size:
         <a class="btn btn-ink" href="mailto:hi@zifrovoy.com">Написать</a>
       </div>
     </div>
-    <div class="close-band"><canvas data-art="horizon" data-args='{"sx":0.5,"sy":0.12,"base":0.42,"seed":3}' aria-hidden="true"></canvas></div>
+    <div class="close-band"><span class="sunglow" aria-hidden="true"></span>
+      <div class="close-phones" aria-hidden="true">
+        <div class="cp cp-l"><div class="phone"><div class="scr"><img class="d" src="/img/copy-day.jpg" alt="" loading="lazy"><img class="n" src="/img/copy-dusk.jpg" alt="" loading="lazy"></div></div></div>
+        <div class="cp cp-r"><div class="phone"><div class="scr"><img class="d" src="/img/chat-day.jpg" alt="" loading="lazy"><img class="n" src="/img/chat-dusk.jpg" alt="" loading="lazy"></div></div></div>
+        <div class="cp cp-ll"><div class="phone"><div class="scr"><img class="d" src="/img/swap-day.jpg" alt="" loading="lazy"><img class="n" src="/img/swap-dusk.jpg" alt="" loading="lazy"></div></div></div>
+        <div class="cp cp-rr"><div class="phone"><div class="scr"><img class="d" src="/img/home-day.jpg" alt="" loading="lazy"><img class="n" src="/img/home-dusk.jpg" alt="" loading="lazy"></div></div></div>
+        <img class="coin" style="--x:48%;--dl:0s;--dur:8s" src="/icons/eth.svg" alt=""><img class="coin" style="--x:52%;--dl:-2.5s;--dur:9s" src="/icons/usdc.svg" alt=""><img class="coin" style="--x:46%;--dl:-5s;--dur:10s;--s:.8" src="/icons/btc.svg" alt=""><img class="coin" style="--x:54%;--dl:-6.5s;--dur:11s;--s:.7" src="/icons/sol.svg" alt=""><img class="coin" style="--x:50%;--dl:-4s;--dur:12s;--s:.6" src="/icons/usdt.svg" alt="">
+      </div>
+      <canvas data-art="horizon" data-args='{"sx":0.5,"sy":-0.6,"base":0.66,"seed":3}' data-rise="0.5" aria-hidden="true"></canvas></div>
   </section>
 </main>
 
@@ -5300,11 +5646,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 48px 40px; font-size:
   var REDUCED = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var darkMQ = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
 
-  function isDusk() {
-    var t = root.getAttribute("data-theme");
-    if (t) return t === "dark";
-    return !!(darkMQ && darkMQ.matches);
-  }
+  function isDusk() { return root.getAttribute("data-theme") === "dark"; }
   function tok(name, el) { return getComputedStyle(el || root).getPropertyValue(name).trim(); }
   function colors(cv) {
     var g = tok("--art-ground", cv) || tok("--ground", cv);
@@ -5395,12 +5737,45 @@ footer { border-top: 1px solid var(--rule); padding-block: 48px 40px; font-size:
     f.addEventListener("pointerenter", function () { breatheOnce(cv); });
   });
 
+  window.ZifraBreathe = breatheOnce;
+
+  /* The closing sun rises once, when its band comes into view, then breathes. */
+  var riseCv = document.querySelector("canvas[data-rise]");
+  if (riseCv) {
+    var to = parseFloat(riseCv.getAttribute("data-rise"));
+    var finish = function () {
+      var a = args(riseCv); a.sy = to; delete a.seed; a.seed = args(riseCv).seed;
+      riseCv.setAttribute("data-args", JSON.stringify(a));
+      riseCv.parentElement.classList.add("risen");
+      paint(riseCv, riseCv.__ph || 0);
+      riseCv.setAttribute("data-live", "");
+      if (io) io.observe(riseCv);
+    };
+    if (REDUCED || !("IntersectionObserver" in window)) finish();
+    else new IntersectionObserver(function (es, ob) {
+      if (!es[0].isIntersecting) return;
+      ob.disconnect();
+      var from = args(riseCv).sy, t0 = performance.now(), last = 0;
+      riseCv.parentElement.classList.add("risen");
+      (function step(t) {
+        var p = Math.min(1, (t - t0) / 3400), e = 1 - Math.pow(1 - p, 3);
+        if (t - last >= 1000 / 30 || p === 1) {
+          last = t;
+          var a = args(riseCv); a.sy = from + (to - from) * e; a.ph = 0;
+          try { S.render(riseCv, "horizon", a, colors(riseCv), 0); } catch (x) {}
+        }
+        if (p < 1) requestAnimationFrame(step); else finish();
+      })(t0);
+    }, { threshold: 0.25 }).observe(riseCv);
+  }
+
   /* ------------------------------------------------ Day / Dusk */
   var modeBtn = document.getElementById("mode"), modeName = document.getElementById("mode-name");
   function syncMode() {
     var d = isDusk();
-    modeName.textContent = d ? "Сумерки" : "День";
-    modeBtn.setAttribute("aria-label", d ? "Переключить на «День»" : "Переключить на «Сумерки»");
+    var T = window.ZifraT || function (x) { return x; };
+    modeName.textContent = T(d ? "Сумерки" : "День");
+    modeBtn.setAttribute("aria-label", T(d ? "Переключить на «День»" : "Переключить на «Сумерки»"));
     requestAnimationFrame(repaintAll);
   }
   modeBtn.addEventListener("click", function () {
@@ -5415,6 +5790,226 @@ footer { border-top: 1px solid var(--rule); padding-block: 48px 40px; font-size:
   window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(repaintAll, 150); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(repaintAll);
   syncMode();
+})();
+</script>
+<script>
+/* ===================================================== motion + language */
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  var REDUCED = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var FINE = window.matchMedia && matchMedia("(pointer: fine)").matches;
+  var $$ = function (sel, el) { return [].slice.call((el || document).querySelectorAll(sel)); };
+
+  /* ---------- reveal: tag the usual suspects, then rise them in once */
+  $$(".sec-head > *, .feats:not([role=tablist]) > .feat, .step, .faq details, .close .wrap > *, .phones.pair .phone, .points li, .risk")
+    .forEach(function (el, i, all) {
+      if (el.hasAttribute("data-reveal") || el.closest("[data-reveal]")) return;
+      el.setAttribute("data-reveal", el.classList.contains("phone") ? "phone" : "");
+      var sib = el.parentElement ? [].indexOf.call(el.parentElement.children, el) : 0;
+      el.style.setProperty("--d", Math.min(sib, 6) * 70 + "ms");
+    });
+  var rv = $$("[data-reveal]");
+  if (REDUCED || !("IntersectionObserver" in window)) rv.forEach(function (el) { el.classList.add("in"); });
+  else {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.02 });
+    rv.forEach(function (el) { io.observe(el); });
+  }
+  /* the budget meter fills when its card arrives */
+  var meters = $$(".fcard");
+  if ("IntersectionObserver" in window) {
+    var mo = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) e.target.classList.add("in-view"); }); }, { threshold: 0.5 });
+    meters.forEach(function (m) { mo.observe(m); });
+  } else meters.forEach(function (m) { m.classList.add("in-view"); });
+
+  /* ---------- drawings breathe once as their card arrives */
+  if (!REDUCED && "IntersectionObserver" in window) {
+    var bo = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return; bo.unobserve(e.target);
+        var cv = e.target.querySelector("canvas[data-art]"), d = parseFloat(e.target.style.getPropertyValue("--d")) || 0;
+        setTimeout(function () { if (window.ZifraBreathe && cv) window.ZifraBreathe(cv); }, 500 + d);
+      });
+    }, { threshold: 0.4 });
+    $$(".feat").forEach(function (f) { bo.observe(f); });
+  }
+
+  /* ---------- the agent conversation plays out once */
+  var chat = document.querySelector(".chat.seq");
+  if (chat) {
+    var kids = [].slice.call(chat.children), typing = chat.querySelector(".typing"), tool = chat.querySelector(".tool"), fig = chat.querySelector(".fig");
+    var countUp = function (el) {
+      var fin = el.textContent, m = fin.match(/[\d][\d\s\u00a0\u202f.,]*\d/);
+      if (!m) return;
+      var raw = m[0], en = /\.\d{2}$/.test(raw), num = parseFloat(raw.replace(/[\s\u00a0\u202f]/g, "").replace(en ? /,/g : /\./g, "").replace(",", "."));
+      var loc = en ? "en-US" : "ru-RU", t0 = performance.now();
+      (function step(t) {
+        var p = Math.min(1, (t - t0) / 1400), e = 1 - Math.pow(1 - p, 3);
+        el.textContent = p < 1 ? fin.replace(raw, (num * e).toLocaleString(loc, { minimumFractionDigits: 2, maximumFractionDigits: 2 })) : fin;
+        if (p < 1) requestAnimationFrame(step);
+      })(t0);
+    };
+    var play = function () {
+      var at = 0, show = function (el, wait) { at += wait; setTimeout(function () { el.classList.add("on"); }, at); };
+      kids.forEach(function (k) {
+        if (k === typing) {
+          at += 450; setTimeout(function () { typing.classList.add("on"); }, at);
+          at += 1300; setTimeout(function () { typing.classList.remove("on"); }, at);
+        } else if (k === tool) {
+          show(tool, 0); at += 1100; setTimeout(function () { tool.classList.add("done"); }, at);
+        } else if (k.classList.contains("card")) {
+          show(k, 250); setTimeout(function () { if (fig) countUp(fig); }, at + 150);
+        } else show(k, k.classList.contains("bubble") ? 350 : 450);
+      });
+    };
+    if (REDUCED || !("IntersectionObserver" in window)) { kids.forEach(function (k) { if (k !== typing) k.classList.add("on"); }); if (tool) tool.classList.add("done"); }
+    else new IntersectionObserver(function (es, ob) { if (es[0].isIntersecting) { ob.disconnect(); play(); } }, { threshold: 0.35 }).observe(chat);
+  }
+
+  /* ---------- phones lean toward the pointer */
+  if (FINE && !REDUCED) $$(".lean").forEach(function (lean) {
+    var zone = lean.closest(".hero, .sec, .stage") || lean.parentElement, raf = 0;
+    zone.addEventListener("pointermove", function (ev) {
+      var r = lean.getBoundingClientRect();
+      var x = (ev.clientX - (r.left + r.width / 2)) / (window.innerWidth / 2);
+      var y = (ev.clientY - (r.top + r.height / 2)) / (window.innerHeight / 2);
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(function () {
+        lean.style.transform = "rotateY(" + (x * 9).toFixed(2) + "deg) rotateX(" + (-y * 7).toFixed(2) + "deg)";
+      });
+    });
+    zone.addEventListener("pointerleave", function () { lean.style.transform = ""; });
+  });
+
+  /* ---------- hero layers follow the pointer a little */
+  var hero = document.querySelector(".hero");
+  if (hero && FINE && !REDUCED) {
+    hero.addEventListener("pointermove", function (ev) {
+      var r = hero.getBoundingClientRect();
+      hero.style.setProperty("--mx", (((ev.clientX - r.left) / r.width) * 2 - 1).toFixed(3));
+      hero.style.setProperty("--my", (((ev.clientY - r.top) / r.height) * 2 - 1).toFixed(3));
+    });
+    hero.addEventListener("pointerleave", function () { hero.style.setProperty("--mx", 0); hero.style.setProperty("--my", 0); });
+  }
+
+  /* ---------- trade pair: the second phone drifts with the scroll */
+  var drift = $$(".phones.pair .phone:nth-child(2)");
+  if (drift.length && !REDUCED) {
+    var ticking = false;
+    var upd = function () {
+      ticking = false;
+      drift.forEach(function (ph) {
+        var r = ph.parentElement.getBoundingClientRect();
+        var t = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
+        ph.style.setProperty("--py", (Math.max(-1, Math.min(1, t)) * -46).toFixed(1) + "px");
+      });
+    };
+    addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }, { passive: true });
+    upd();
+  }
+
+  /* ---------- wallet: the list drives the phone, and plays itself until touched */
+  var sw = document.getElementById("wallet-switch");
+  if (sw) {
+    var tabs = $$(".switch-feat", sw), screens = $$(".screen", sw), DUR = 6000, timer = 0, idx = 0, visible = false;
+    sw.style.setProperty("--dur", DUR + "ms");
+    var select = function (i, user) {
+      idx = (i + tabs.length) % tabs.length;
+      tabs.forEach(function (t, k) {
+        var on = k === idx;
+        t.classList.toggle("on", on); t.setAttribute("aria-selected", on ? "true" : "false"); t.tabIndex = on ? 0 : -1;
+        if (on) { var b = t.querySelector(".bar"); if (b) { b.style.display = "none"; void b.offsetWidth; b.style.display = ""; } }
+      });
+      var name = tabs[idx].getAttribute("data-target");
+      screens.forEach(function (s) { s.classList.toggle("on", s.getAttribute("data-screen") === name); });
+      if (user) { sw.classList.add("held"); clearTimeout(timer); timer = 0; }
+      else schedule();
+    };
+    var schedule = function () {
+      clearTimeout(timer);
+      if (REDUCED || sw.classList.contains("held") || !visible) return;
+      timer = setTimeout(function () { select(idx + 1, false); }, DUR);
+    };
+    tabs.forEach(function (t, k) {
+      t.addEventListener("click", function () { select(k, true); });
+      t.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(k, true); }
+        if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); select(k + 1, true); tabs[idx].focus(); }
+        if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); select(k - 1, true); tabs[idx].focus(); }
+      });
+    });
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) {
+      visible = es[0].isIntersecting;
+      if (visible) select(idx, false); else clearTimeout(timer);
+    }, { threshold: 0.35 }).observe(sw);
+    if (REDUCED) sw.classList.add("held");
+  }
+
+  /* ---------- language: Russian is the page itself; the rest come from /i18n/<lang>.json,
+     keyed by the Russian text, so the markup carries no keys. */
+  var LANGS = ["ru", "kk", "ky", "uz", "en"], cache = {}, dict = null, cur = "ru";
+  var SKIP = /^(SCRIPT|STYLE|CANVAS|SVG|IMG|BR)$/;
+  var units = [];
+  (function collect(el) {
+    for (var c = el.firstChild; c; c = c.nextSibling) {
+      if (c.nodeType !== 1 || SKIP.test(c.tagName.toUpperCase()) || c.closest("[lang=ar]")) continue;
+      var own = false;
+      for (var t = c.firstChild; t; t = t.nextSibling) if (t.nodeType === 3 && t.nodeValue.trim()) { own = true; break; }
+      if (own) units.push({ el: c, ru: c.innerHTML.trim() }); else collect(c);
+    }
+  })(document.body);
+  var attrs = [];
+  $$("[alt], [aria-label], [title], [placeholder]").forEach(function (el) {
+    ["alt", "aria-label", "title", "placeholder"].forEach(function (a) {
+      var v = el.getAttribute(a); if (v && /[А-Яа-яЁё]/.test(v)) attrs.push({ el: el, a: a, ru: v });
+    });
+  });
+  var metaDesc = document.querySelector('meta[name="description"]');
+  var heads = { title: document.title, desc: metaDesc ? metaDesc.content : "" };
+  window.ZifraUnits = function () { return { units: units.map(function (u) { return u.ru; }), attrs: attrs.map(function (u) { return u.ru; }), heads: heads }; };
+  var T = function (ru) { return (dict && dict[ru]) || ru; };
+  window.ZifraT = T;
+  function apply(lang, d) {
+    dict = lang === "ru" ? null : d; cur = lang;
+    units.forEach(function (u) { var v = T(u.ru); if (u.el.innerHTML.trim() !== v) u.el.innerHTML = v; });
+    attrs.forEach(function (u) { u.el.setAttribute(u.a, T(u.ru)); });
+    document.title = T(heads.title); if (metaDesc) metaDesc.content = T(heads.desc);
+    root.setAttribute("lang", lang);
+    var code = document.getElementById("lang-code"); if (code) code.textContent = lang.toUpperCase();
+    $$("[data-lang]").forEach(function (b) { b.setAttribute("aria-current", b.getAttribute("data-lang") === lang ? "true" : "false"); });
+    root.setAttribute("data-theme", root.getAttribute("data-theme") || "light"); /* re-label Day/Dusk */
+    try { localStorage.setItem("zifra.lang", lang); } catch (e) {}
+  }
+  function setLang(lang) {
+    if (LANGS.indexOf(lang) < 0) lang = "ru";
+    if (lang === "ru") return apply("ru", null);
+    if (cache[lang]) return apply(lang, cache[lang]);
+    fetch("/i18n/" + lang + ".json").then(function (r) { return r.json(); })
+      .then(function (d) { cache[lang] = d; apply(lang, d); })
+      .catch(function () { apply("ru", null); });
+  }
+  window.ZifraSetLang = setLang;
+  var picker = document.getElementById("lang");
+  if (picker) {
+    var btn = picker.querySelector("button");
+    var close = function () { picker.removeAttribute("data-open"); btn.setAttribute("aria-expanded", "false"); };
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = !picker.hasAttribute("data-open");
+      if (open) { picker.setAttribute("data-open", ""); btn.setAttribute("aria-expanded", "true"); } else close();
+    });
+    $$("[data-lang]", picker).forEach(function (b) { b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); close(); }); });
+    document.addEventListener("click", close);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  }
+  var q = (location.search.match(/[?&]lang=([a-z]{2})/) || [])[1], saved = null;
+  try { saved = localStorage.getItem("zifra.lang"); } catch (e) {}
+  /* Russian unless chosen; a phone set to Kazakh, Kyrgyz or Uzbek opens in that language. */
+  var nav = (navigator.language || "ru").slice(0, 2).toLowerCase();
+  var start = q || saved || (["kk", "ky", "uz"].indexOf(nav) >= 0 ? nav : "ru");
+  if (start !== "ru") setLang(start); else apply("ru", null);
 })();
 </script>
 </body>
