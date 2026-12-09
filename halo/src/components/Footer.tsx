@@ -33,7 +33,7 @@ export function Footer() {
                 src="/logo.png"
                 alt=""
                 className="w-6 h-6"
-                style={{ filter: "brightness(0)" }}
+               
               />
               <span className="text-xl font-medium tracking-tight">
                 Zifra

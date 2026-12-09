@@ -1,8 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
-  <!-- The Zifra mark, from MARK_RULES / markParts in index.html at s = 32:
-       ink plate (r = 0.28s), sodium half-sun (centre 0.5s, 0.594s; r = 0.21875s),
-       three ripples in the ground colour (width 0.05s, round caps). -->
-  <rect width="32" height="32" rx="8.96" fill="#14130f"/>
-  <path d="M9 19.008a7 7 0 0 1 14 0z" fill="#ff5b14"/>
-  <path d="M6 19.008h20M9 22.496h14M12 26h8" fill="none" stroke="#f1f1ee" stroke-width="1.6" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="116" fill="#14130f"/>
+  <path d="M132 146H380L132 366H380" fill="none" stroke="#f1f1ee" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M177.45 181H296.9L237.18 233.98Z" fill="#ff5b14" stroke="#ff5b14" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M215.1 331C235.41 319.56 250.93 292.85 274.82 292.85S314.24 319.56 334.55 331Z" fill="#ff5b14" stroke="#ff5b14" stroke-width="6" stroke-linejoin="round"/>
 </svg>

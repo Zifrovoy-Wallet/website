@@ -25,7 +25,7 @@ export function Loader({ visible }: LoaderProps) {
           src="/logo.png"
           alt=""
           className="w-14 h-14 loader-pulse"
-          style={{ filter: "brightness(0)" }}
+         
         />
         <span
           className="text-black text-xl font-medium tracking-tight"

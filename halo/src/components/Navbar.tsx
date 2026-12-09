@@ -21,7 +21,7 @@ export function Navbar() {
             src="/logo.png"
             alt=""
             className="w-7 h-7"
-            style={{ filter: "brightness(0)" }}
+           
           />
           <span className="text-2xl font-medium tracking-tight">Zifra</span>
         </a>
