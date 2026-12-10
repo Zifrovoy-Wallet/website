@@ -2,9 +2,9 @@
   "name": "Zifra",
   "short_name": "Zifra",
   "icons": [
-    { "src": "/favicon-192x192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/favicon-512x512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+    { "src": "/favicon-192x192.png?v=2", "sizes": "192x192", "type": "image/png" },
+    { "src": "/favicon-512x512.png?v=2", "sizes": "512x512", "type": "image/png" },
+    { "src": "/favicon.svg?v=2", "sizes": "any", "type": "image/svg+xml" }
   ],
   "theme_color": "#f1f1ee",
   "background_color": "#f1f1ee",
