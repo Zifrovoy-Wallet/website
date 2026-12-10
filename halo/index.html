@@ -18,9 +18,12 @@
 <meta name="theme-color" content="#f1f1ee">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600;800&family=Roboto+Mono:wght@400;500&family=Reem+Kufi:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600;800&family=Roboto+Mono:wght@400;500&family=Reem+Kufi:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap">
 <script>(function(){var r=document.documentElement;r.classList.add("js");try{var m=localStorage.getItem("zifrovoy.mode");if(m==="dark"||m==="light")r.setAttribute("data-theme",m);}catch(e){}})();</script>
-<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+/* Arabic: letter-spacing breaks the joins between letters */
+html[lang="ar"] body, html[lang="ar"] body *:not([lang="en"]):not([lang="en"] *) { letter-spacing: 0 !important; }
+</style>
 <style>
 /* Layout: a desert read in scan rows. Wide horizontal bands, hairline rules,
    mono labels with leader dots, one lamp (sodium) per composition. */
@@ -46,10 +49,10 @@
   --show-day: block;
   --show-dusk: none;
 
-  --display: "Geologica", "Onest", system-ui, sans-serif;
-  --ui: "Geologica", "Onest", system-ui, sans-serif;
-  --mono: "Roboto Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
-  --kufi: "Reem Kufi", "Geologica", sans-serif;
+  --display: "Geologica", "IBM Plex Sans Arabic", "Onest", system-ui, sans-serif;
+  --ui: "Geologica", "IBM Plex Sans Arabic", "Onest", system-ui, sans-serif;
+  --mono: "Roboto Mono", "IBM Plex Sans Arabic", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --kufi: "Reem Kufi", "Geologica", "IBM Plex Sans Arabic", sans-serif;
 
   --wrap: 1240px;
   --ease: cubic-bezier(.2, .8, .2, 1);
@@ -603,6 +606,18 @@ footer { border-top: 1px solid var(--rule); padding-block: 48px 40px; font-size:
 
 /* drawings breathe on hover; the hero breathes while it is on screen */
 @media (prefers-reduced-motion: reduce) { body { transition: none; } .btn { transition: none; } }
+
+/* ---------- Arabic (dir=rtl): the layout mirrors; these parts were drawn for left-to-right */
+[dir="rtl"] .rail { direction: ltr; }
+[dir="rtl"] .rail-item { direction: rtl; }
+[dir="rtl"] .hero-glow { left: 44%; }
+[dir="rtl"] .coin { left: auto; right: var(--x); }
+[dir="rtl"] canvas[data-art="horizon"] { transform: scaleX(-1); }
+[dir="rtl"] .hero-stats li { padding: 14px 0 0 18px; }
+[dir="rtl"] .hero-stats li + li { padding-left: 18px; padding-right: 18px; border-left: 0; border-right: 1px solid var(--rule); }
+[dir="rtl"] .mono, [dir="rtl"] .eyebrow { letter-spacing: 0; }
+[dir="rtl"] .co { text-align: right; }
+[dir="rtl"] svg:has(> path[d^="M3 8h10"]), [dir="rtl"] svg:has(> path[d^="M13 8H3"]) { transform: scaleX(-1); }
 </style>
 </head>
 <body>
@@ -627,6 +642,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 48px 40px; font-size:
         <li><button type="button" data-lang="ky">Кыргызча<span>KY</span></button></li>
         <li><button type="button" data-lang="uz">Oʻzbekcha<span>UZ</span></button></li>
         <li><button type="button" data-lang="en">English<span>EN</span></button></li>
+        <li><button type="button" data-lang="ar" dir="rtl">العربية<span>AR</span></button></li>
       </ul>
     </div>
     <button class="mode" id="mode" type="button" aria-label="Переключить оформление"><span class="disc" aria-hidden="true"></span><span id="mode-name">День</span></button>
@@ -959,7 +975,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 48px 40px; font-size:
       <div>
         <a class="brand" href="#top" aria-label="Zifra, наверх"><svg class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true"> <rect width="512" height="512" rx="116" fill="var(--ink, #14130f)"/> <path d="M132 146H380L132 366H380" fill="none" stroke="var(--ground, #f1f1ee)" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/> <path d="M177.88 186.7L226.24 229.6M285.76 282.4L334.12 325.3" fill="none" stroke="var(--ground, #f1f1ee)" stroke-width="14" stroke-linecap="round"/> <path d="M191.49 177H308.45L249.97 228.88Z" fill="var(--sodium, #ff5b14)" stroke="var(--sodium, #ff5b14)" stroke-width="5" stroke-linejoin="round"/> <path d="M203.55 335C223.43 323.79 238.64 297.65 262.03 297.65S300.62 323.79 320.51 335Z" fill="var(--sodium, #ff5b14)" stroke="var(--sodium, #ff5b14)" stroke-width="5" stroke-linejoin="round"/> </svg><b>Zifra</b></a>
         <p style="margin-top:14px;max-width:30em">Храните, отправляйте и обменивайте криптовалюту, торгуйте и копируйте трейдеров. Ключи остаются у вас.</p>
-        <p class="co"><b>PROEKT TSIFROVOI OSOO</b><br>D-U-N-S® 44-756-0123<br>5, 18 per. Klubny, Bishkek, Kyrgyz Republic</p>
+        <p class="co" dir="ltr"><b>PROEKT TSIFROVOI OSOO</b><br>D-U-N-S® 44-756-0123<br>5, 18 per. Klubny, Bishkek, Kyrgyz Republic</p>
       </div>
       <div>
         <h4>Продукт</h4>
@@ -5949,7 +5965,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 48px 40px; font-size:
 
   /* ---------- language: Russian is the page itself; the rest come from /i18n/<lang>.json,
      keyed by the Russian text, so the markup carries no keys. */
-  var LANGS = ["ru", "kk", "ky", "uz", "en"], cache = {}, dict = null, cur = "ru";
+  var LANGS = ["ru", "kk", "ky", "uz", "en", "ar"], cache = {}, dict = null, cur = "ru";
   var SKIP = /^(SCRIPT|STYLE|CANVAS|SVG|IMG|BR)$/;
   var units = [];
   (function collect(el) {
@@ -5976,7 +5992,7 @@ footer { border-top: 1px solid var(--rule); padding-block: 48px 40px; font-size:
     units.forEach(function (u) { var v = T(u.ru); if (u.el.innerHTML.trim() !== v) u.el.innerHTML = v; });
     attrs.forEach(function (u) { u.el.setAttribute(u.a, T(u.ru)); });
     document.title = T(heads.title); if (metaDesc) metaDesc.content = T(heads.desc);
-    root.setAttribute("lang", lang);
+    root.setAttribute("lang", lang); root.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
     var code = document.getElementById("lang-code"); if (code) code.textContent = lang.toUpperCase();
     $$("[data-lang]").forEach(function (b) { b.setAttribute("aria-current", b.getAttribute("data-lang") === lang ? "true" : "false"); });
     root.setAttribute("data-theme", root.getAttribute("data-theme") || "light"); /* re-label Day/Dusk */
@@ -6006,9 +6022,9 @@ footer { border-top: 1px solid var(--rule); padding-block: 48px 40px; font-size:
   }
   var q = (location.search.match(/[?&]lang=([a-z]{2})/) || [])[1], saved = null;
   try { saved = localStorage.getItem("zifra.lang"); } catch (e) {}
-  /* Russian unless chosen; a phone set to Kazakh, Kyrgyz or Uzbek opens in that language. */
+  /* Russian unless chosen; a phone set to Kazakh, Kyrgyz, Uzbek or Arabic opens in that language. */
   var nav = (navigator.language || "ru").slice(0, 2).toLowerCase();
-  var start = q || saved || (["kk", "ky", "uz"].indexOf(nav) >= 0 ? nav : "ru");
+  var start = q || saved || (["kk", "ky", "uz", "ar"].indexOf(nav) >= 0 ? nav : "ru");
   if (start !== "ru") setLang(start); else apply("ru", null);
 })();
 </script>

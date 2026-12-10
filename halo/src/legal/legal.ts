@@ -11,7 +11,7 @@ const STORE = "zifrovoy.mode";
    nav and footer are Russian; the legal text (<main lang="en">) stays English
    in every language. The choice is shared with the landing page through
    localStorage "zifra.lang". */
-const LANGS = ["ru", "kk", "ky", "uz", "en"];
+const LANGS = ["ru", "kk", "ky", "uz", "en", "ar"];
 const LANG_STORE = "zifra.lang";
 const cache: Record<string, Record<string, string>> = {};
 let dict: Record<string, string> | null = null;
@@ -46,6 +46,7 @@ function applyLang(lang: string, d: Record<string, string> | null) {
   }
   for (const u of attrs) u.el.setAttribute(u.a, T(u.ru));
   root.setAttribute("lang", lang);
+  root.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
   const code = document.getElementById("lang-code");
   if (code) code.textContent = lang.toUpperCase();
   document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-current", b.getAttribute("data-lang") === lang ? "true" : "false"));
@@ -125,7 +126,7 @@ syncMode();
     /* storage blocked */
   }
   const nav = (navigator.language || "ru").slice(0, 2).toLowerCase();
-  const start = q || saved || (["kk", "ky", "uz"].includes(nav) ? nav : "ru");
+  const start = q || saved || (["kk", "ky", "uz", "ar"].includes(nav) ? nav : "ru");
   if (start !== "ru") setLang(start);
   else applyLang("ru", null);
 }

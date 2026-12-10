@@ -21,7 +21,7 @@ try { var m = localStorage.getItem("zifrovoy.mode"); if (m === "dark" || m === "
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600;800&family=Roboto+Mono:wght@400;500&family=Reem+Kufi:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600;800&family=Roboto+Mono:wght@400;500&family=Reem+Kufi:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap">
 <link rel="stylesheet" href="/src/legal/legal.css">
 </head>
 <body>
@@ -38,13 +38,14 @@ try { var m = localStorage.getItem("zifrovoy.mode"); if (m === "dark" || m === "
         <li><button type="button" data-lang="ky">Кыргызча<span>KY</span></button></li>
         <li><button type="button" data-lang="uz">Oʻzbekcha<span>UZ</span></button></li>
         <li><button type="button" data-lang="en">English<span>EN</span></button></li>
+        <li><button type="button" data-lang="ar" dir="rtl">العربية<span>AR</span></button></li>
       </ul>
     </div>
     <button class="mode" id="mode" type="button" aria-label="Переключить на «Сумерки»"><span class="disc" aria-hidden="true"></span><span id="mode-name">День</span></button>
   </div>
 </header>
 
-<main id="top" lang="en">
+<main id="top" lang="en" dir="ltr">
   <div class="wrap legal-head">
     <p class="kicker"><span class="rules" aria-hidden="true"><i></i><i></i><i></i></span>Legal</p>
     <h1 class="h2">Terms of Use</h1>
@@ -303,7 +304,7 @@ PROEKT TSIFROVOI OSOO<br>
       <div>
         <a class="brand" href="/" aria-label="Zifra, на главную"><svg class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true"> <rect width="512" height="512" rx="116" fill="var(--ink, #14130f)"/> <path d="M132 146H380L132 366H380" fill="none" stroke="var(--ground, #f1f1ee)" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/> <path d="M177.88 186.7L226.24 229.6M285.76 282.4L334.12 325.3" fill="none" stroke="var(--ground, #f1f1ee)" stroke-width="14" stroke-linecap="round"/> <path d="M191.49 177H308.45L249.97 228.88Z" fill="var(--sodium, #ff5b14)" stroke="var(--sodium, #ff5b14)" stroke-width="5" stroke-linejoin="round"/> <path d="M203.55 335C223.43 323.79 238.64 297.65 262.03 297.65S300.62 323.79 320.51 335Z" fill="var(--sodium, #ff5b14)" stroke="var(--sodium, #ff5b14)" stroke-width="5" stroke-linejoin="round"/> </svg><b>Zifra</b></a>
         <p style="margin-top:14px;max-width:30em">Храните, отправляйте и обменивайте криптовалюту, торгуйте и копируйте трейдеров. Ключи остаются у вас.</p>
-        <p class="co"><b>PROEKT TSIFROVOI OSOO</b><br>D-U-N-S® 44-756-0123<br>5, 18 per. Klubny, Bishkek, Kyrgyz Republic</p>
+        <p class="co" dir="ltr"><b>PROEKT TSIFROVOI OSOO</b><br>D-U-N-S® 44-756-0123<br>5, 18 per. Klubny, Bishkek, Kyrgyz Republic</p>
       </div>
       <div>
         <h4>Продукт</h4>

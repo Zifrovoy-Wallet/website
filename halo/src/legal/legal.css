@@ -18,9 +18,9 @@
   --focus-ring: #d94408;
   --shade: rgba(20, 19, 15, 0.42);
 
-  --display: "Geologica", "Onest", system-ui, sans-serif;
-  --ui: "Geologica", "Onest", system-ui, sans-serif;
-  --mono: "Roboto Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --display: "Geologica", "IBM Plex Sans Arabic", "Onest", system-ui, sans-serif;
+  --ui: "Geologica", "IBM Plex Sans Arabic", "Onest", system-ui, sans-serif;
+  --mono: "Roboto Mono", "IBM Plex Sans Arabic", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
   --wrap: 1240px;
   --ease: cubic-bezier(.2, .8, .2, 1);
@@ -229,3 +229,8 @@ footer { border-top: 1px solid var(--rule); padding-block: 48px 40px; font-size:
 @media (max-width: 760px) { .foot { grid-template-columns: 1fr 1fr; } .foot > div:first-child { grid-column: 1 / -1; } }
 
 @media (prefers-reduced-motion: reduce) { body { transition: none; } }
+
+/* Arabic: letter-spacing breaks the joins between letters */
+html[lang="ar"] body, html[lang="ar"] body *:not([lang="en"]):not([lang="en"] *) { letter-spacing: 0 !important; }
+[dir="rtl"] .co { text-align: right; }
+[dir="rtl"] svg:has(> path[d^="M3 8h10"]), [dir="rtl"] svg:has(> path[d^="M13 8H3"]) { transform: scaleX(-1); }
