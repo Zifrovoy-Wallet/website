@@ -191,5 +191,9 @@
  "4 410,75 $": "$4,410.75",
  "сетей в одном балансе": "networks in one balance",
  "плечо на перпах Hyperliquid": "leverage on Hyperliquid perps",
- "копий ваших ключей у Zifra": "copies of your keys held by Zifra"
+ "копий ваших ключей у Zifra": "copies of your keys held by Zifra",
+ "При обмене комиссию можно платить в USDC или USDT, а не только в монете сети.": "When you swap, you can pay the fee in USDC or USDT, not only in the network's coin.",
+ "Монеты меняются прямо в кошельке. Комиссию можно платить в USDC или USDT, а не только в монете сети.": "Swap coins right in your wallet. Pay the fee in USDC or USDT, not only in the network's coin.",
+ "Ключи у вас, а не у нас.": "Your keys stay with you, not with us.",
+ "Zifra некастодиальный: у нас нет копии ваших ключей и секретной фразы. Приложение помогает сохранить их правильно.": "Zifra is non-custodial: we have no copy of your keys or secret phrase. The app helps you back them up the right way."
 }

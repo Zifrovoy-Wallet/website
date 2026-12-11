@@ -191,5 +191,9 @@
  "4 410,75 $": "4 410,75 $",
  "сетей в одном балансе": "tarmoq bitta balansda",
  "плечо на перпах Hyperliquid": "Hyperliquid perplarida leverej",
- "копий ваших ключей у Zifra": "kalitlaringizning Zifradagi nusxasi"
+ "копий ваших ключей у Zifra": "kalitlaringizning Zifradagi nusxasi",
+ "При обмене комиссию можно платить в USDC или USDT, а не только в монете сети.": "Ayirboshlashda komissiyani faqat tarmoq tangasida emas, USDC yoki USDT bilan ham toʻlash mumkin.",
+ "Монеты меняются прямо в кошельке. Комиссию можно платить в USDC или USDT, а не только в монете сети.": "Tangalar toʻgʻridan-toʻgʻri hamyonda almashtiriladi. Komissiyani faqat tarmoq tangasida emas, USDC yoki USDT bilan ham toʻlash mumkin.",
+ "Ключи у вас, а не у нас.": "Kalitlar bizda emas, sizda.",
+ "Zifra некастодиальный: у нас нет копии ваших ключей и секретной фразы. Приложение помогает сохранить их правильно.": "Zifra kustodial emas: bizda kalitlaringiz va maxfiy iborangizning nusxasi yoʻq. Ilova ularni toʻgʻri saqlashga yordam beradi."
 }
