@@ -202,7 +202,7 @@ p { margin: 0; }
 .split { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
 .split.rev { grid-template-columns: minmax(0, 1fr) minmax(0, 360px); }
 .split.rev .phones { order: 2; }
-.split.rev.wide { grid-template-columns: minmax(0, 1fr) minmax(0, 540px); }
+.split.rev.wide { grid-template-columns: minmax(0, 1fr) minmax(0, 640px); }
 @media (max-width: 860px) { .split, .split.rev, .split.rev.wide { grid-template-columns: minmax(0, 1fr); } .split.rev .phones { order: 0; } }
 .phones { display: flex; justify-content: center; }
 .phones.pair { gap: 18px; align-items: flex-start; }
@@ -758,6 +758,18 @@ a { text-decoration-color: color-mix(in srgb, var(--link) 50%, transparent); }
 :root[data-theme="dark"] { --art-aqua: #3FD0E8; --art-mint: #4BE0A8; --art-glint: #FFFFFF; }
 .pl-art { height: 220px !important; }
 @media (max-width: 860px) { .pl-art { height: 190px !important; } }
+/* trade: the six markets in two columns of three, so the list stands as tall as the two phones beside it */
+@media (min-width: 861px) and (max-width: 1100px) {
+  #trade .split.rev.wide { grid-template-columns: minmax(0, 1fr); }
+  #trade .split.rev .phones { order: 0; }
+  #trade .pl-art { height: 150px !important; }
+}
+@media (min-width: 1101px) {
+  #trade .feats.three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #trade .feats.three > .feat { padding-left: 24px; border-left: 1px solid var(--rule); }
+  #trade .feats.three > .feat:nth-child(2n+1) { padding-left: 0; border-left: 0; }
+  #trade .pl-art { height: 104px !important; margin-bottom: 4px; }
+}
 
 /* the Print mark: 36 dots on the 45° lattice and the cross, in the ink colour */
 .print-mark { width: 30px !important; height: 30px !important; color: var(--ink); }
@@ -952,11 +964,11 @@ a { text-decoration-color: color-mix(in srgb, var(--link) 50%, transparent); }
       </div>
       <div class="split rev wide">
         <div class="phones pair">
-          <div class="phone" style="--pw: 260px"><div class="scr">
+          <div class="phone" style="--pw: 310px"><div class="scr">
             <img class="d" src="/img/print/trade-light.webp" alt="Вкладка «Торговля»: открытый P&amp;L и плитки Perps, Акции, Прогнозы, Копировать спот, Стратегии, Новости" loading="lazy">
             <img class="n" src="/img/print/trade-dark.webp" alt="Вкладка «Торговля» в оформлении «Сумерки»" loading="lazy">
           </div></div>
-          <div class="phone" style="--pw: 260px"><div class="scr">
+          <div class="phone" style="--pw: 310px"><div class="scr">
             <img class="d" src="/img/print/perps-light.webp" alt="Рынок BTC-USD: свечной график, позиция и кнопка «Удерживайте, чтобы закрыть лонг»" loading="lazy">
             <img class="n" src="/img/print/perps-dark.webp" alt="Рынок BTC-USD в оформлении «Сумерки»" loading="lazy">
           </div></div>
@@ -1347,7 +1359,7 @@ a { text-decoration-color: color-mix(in srgb, var(--link) 50%, transparent); }
   /* ---------- wallet: the list drives the phone, and plays itself until touched */
   var sw = document.getElementById("wallet-switch");
   if (sw) {
-    var tabs = $$(".switch-feat", sw), screens = $$(".screen", sw), DUR = 6000, timer = 0, idx = 0, visible = false;
+    var tabs = $$(".switch-feat", sw), screens = $$(".screen", sw), DUR = 6000, timer = 0, idx = 0, visible = false, hoverHeld = false;
     sw.style.setProperty("--dur", DUR + "ms");
     var select = function (i, user) {
       idx = (i + tabs.length) % tabs.length;
@@ -1367,12 +1379,23 @@ a { text-decoration-color: color-mix(in srgb, var(--link) 50%, transparent); }
       timer = setTimeout(function () { select(idx + 1, false); }, DUR);
     };
     tabs.forEach(function (t, k) {
-      t.addEventListener("click", function () { select(k, true); });
+      t.addEventListener("click", function () { hoverHeld = false; select(k, true); });
+      /* a mouse only has to rest on a card; touch keeps tap-to-switch */
+      t.addEventListener("pointerenter", function (e) {
+        if (e.pointerType !== "mouse") return;
+        if (!sw.classList.contains("held")) hoverHeld = true;
+        if (k !== idx) select(k, true); else { sw.classList.add("held"); clearTimeout(timer); timer = 0; }
+      });
       t.addEventListener("keydown", function (e) {
         if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(k, true); }
         if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); select(k + 1, true); tabs[idx].focus(); }
         if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); select(k - 1, true); tabs[idx].focus(); }
       });
+    });
+    /* hovering only pauses it: once the mouse leaves the section the list plays on */
+    sw.addEventListener("pointerleave", function (e) {
+      if (e.pointerType !== "mouse" || !hoverHeld || REDUCED) return;
+      hoverHeld = false; sw.classList.remove("held"); select(idx, false);
     });
     if ("IntersectionObserver" in window) new IntersectionObserver(function (es) {
       visible = es[0].isIntersecting;
