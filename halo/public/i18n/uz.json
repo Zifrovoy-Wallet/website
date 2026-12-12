@@ -217,5 +217,16 @@
  "0,02 $": "0,02 $",
  "Вчера в 18:42 вы обменяли 250 USDC на 0,0769 ETH в сети Base. Комиссия сети составила 2 цента, транзакция подтверждена.": "Kecha soat 18:42 da Base tarmogʻida 250 USDC ni 0,0769 ETH ga almashtirdingiz. Tarmoq komissiyasi 2 sent boʻldi, tranzaksiya tasdiqlandi.",
  "3 инструмента · 1,8 с": "3 vosita · 1,8 s",
- "3 инструмента · 1,6 с": "3 vosita · 1,6 s"
+ "3 инструмента · 1,6 с": "3 vosita · 1,6 s",
+ "Экран «Акции»: общий баланс акций, кнопки «Купить» и «Продать», список бумаг": "«Aksiyalar» ekrani: aksiyalarning umumiy balansi, «Sotib olish» va «Sotish» tugmalari, qogʻozlar roʻyxati",
+ "Экран «Акции» в оформлении «Сумерки»": "«Aksiyalar» ekrani «Shom» mavzusida",
+ "Экран «Копировать прогнозистов»: список прогнозистов Polymarket": "«Bashoratchilarni nusxalash» ekrani: Polymarket bashoratchilari roʻyxati",
+ "Экран «Копировать прогнозистов» в оформлении «Сумерки»": "«Bashoratchilarni nusxalash» ekrani «Shom» mavzusida",
+ "Экран «Копировать спот-трейдеров»: выбор сети и список трейдеров": "«Spot-treyderlarni nusxalash» ekrani: tarmoqni tanlash va treyderlar roʻyxati",
+ "Экран «Копировать спот-трейдеров» в оформлении «Сумерки»": "«Spot-treyderlarni nusxalash» ekrani «Shom» mavzusida",
+ "Экран «Сейфы»: список сейфов Hyperliquid с доходом за месяц": "«Seyflar» ekrani: Hyperliquid seyflari roʻyxati va oylik daromadi",
+ "Экран «Сейфы» в оформлении «Сумерки»": "«Seyflar» ekrani «Shom» mavzusida",
+ "Экран «Новости рынка»: лента за сегодня и вчера": "«Bozor yangiliklari» ekrani: bugungi va kechagi lenta",
+ "Экран «Новости рынка» в оформлении «Сумерки»": "«Bozor yangiliklari» ekrani «Shom» mavzusida",
+ "Что есть во вкладке «Торговля»": "«Savdo» yorligʻida nimalar bor"
 }

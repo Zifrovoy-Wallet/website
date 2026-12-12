@@ -972,24 +972,28 @@ a { text-decoration-color: color-mix(in srgb, var(--link) 50%, transparent); }
         </div>
         <p class="lead">Весь P&amp;L на одном экране. Любой рынок в одно касание.</p>
       </div>
-      <div class="split rev wide">
+      <div class="split rev wide switch" id="trade-switch">
         <div class="phones pair">
           <div class="phone" style="--pw: 310px"><div class="scr">
             <img class="d" src="/img/print/trade-light.webp" alt="Вкладка «Торговля»: открытый P&amp;L и плитки Perps, Акции, Прогнозы, Копировать спот, Стратегии, Новости" loading="lazy">
             <img class="n" src="/img/print/trade-dark.webp" alt="Вкладка «Торговля» в оформлении «Сумерки»" loading="lazy">
           </div></div>
-          <div class="phone" style="--pw: 310px"><div class="scr">
-            <img class="d" src="/img/print/perps-light.webp" alt="Рынок BTC-USD: свечной график, позиция и кнопка «Удерживайте, чтобы закрыть лонг»" loading="lazy">
-            <img class="n" src="/img/print/perps-dark.webp" alt="Рынок BTC-USD в оформлении «Сумерки»" loading="lazy">
+          <div class="phone" style="--pw: 310px"><div class="scr screens">
+            <figure class="screen on" data-screen="perps"><img class="d" src="/img/print/perps-light.webp" alt="Рынок BTC-USD: свечной график, позиция и кнопка «Удерживайте, чтобы закрыть лонг»" loading="lazy"><img class="n" src="/img/print/perps-dark.webp" alt="Рынок BTC-USD в оформлении «Сумерки»" loading="lazy"></figure>
+            <figure class="screen" data-screen="stocks"><img class="d" src="/img/print/stocks-light.webp" alt="Экран «Акции»: общий баланс акций, кнопки «Купить» и «Продать», список бумаг" loading="lazy"><img class="n" src="/img/print/stocks-dark.webp" alt="Экран «Акции» в оформлении «Сумерки»" loading="lazy"></figure>
+            <figure class="screen" data-screen="predict"><img class="d" src="/img/print/predict-light.webp" alt="Экран «Копировать прогнозистов»: список прогнозистов Polymarket" loading="lazy"><img class="n" src="/img/print/predict-dark.webp" alt="Экран «Копировать прогнозистов» в оформлении «Сумерки»" loading="lazy"></figure>
+            <figure class="screen" data-screen="copyspot"><img class="d" src="/img/print/copyspot-light.webp" alt="Экран «Копировать спот-трейдеров»: выбор сети и список трейдеров" loading="lazy"><img class="n" src="/img/print/copyspot-dark.webp" alt="Экран «Копировать спот-трейдеров» в оформлении «Сумерки»" loading="lazy"></figure>
+            <figure class="screen" data-screen="strategies"><img class="d" src="/img/print/strategies-light.webp" alt="Экран «Сейфы»: список сейфов Hyperliquid с доходом за месяц" loading="lazy"><img class="n" src="/img/print/strategies-dark.webp" alt="Экран «Сейфы» в оформлении «Сумерки»" loading="lazy"></figure>
+            <figure class="screen" data-screen="news"><img class="d" src="/img/print/news-light.webp" alt="Экран «Новости рынка»: лента за сегодня и вчера" loading="lazy"><img class="n" src="/img/print/news-dark.webp" alt="Экран «Новости рынка» в оформлении «Сумерки»" loading="lazy"></figure>
           </div></div>
         </div>
-        <div class="feats three">
-          <article class="feat"><canvas data-art="perpetual" aria-hidden="true"></canvas><h3>Perps</h3><p>Лонг или шорт на Hyperliquid, до 40×.</p></article>
-          <article class="feat"><canvas data-art="stack" aria-hidden="true"></canvas><h3>Акции</h3><p>Акции США, ончейн.</p></article>
-          <article class="feat"><canvas data-art="target" aria-hidden="true"></canvas><h3>Прогнозы</h3><p>Ставки на события через Polymarket.</p></article>
-          <article class="feat"><canvas data-art="links" aria-hidden="true"></canvas><h3>Копировать спот</h3><p>Повторяйте сделки других кошельков.</p></article>
-          <article class="feat"><canvas data-art="gears" aria-hidden="true"></canvas><h3>Стратегии</h3><p>Доход на стейблкоины и стейкинг.</p></article>
-          <article class="feat"><canvas data-art="feed" aria-hidden="true"></canvas><h3>Новости</h3><p>Что сегодня двигало рынок.</p></article>
+        <div class="feats three" role="tablist" aria-label="Что есть во вкладке «Торговля»">
+          <article class="feat switch-feat on" role="tab" tabindex="0" aria-selected="true" data-target="perps"><span class="bar" aria-hidden="true"></span><canvas data-art="perpetual" aria-hidden="true"></canvas><h3>Perps</h3><p>Лонг или шорт на Hyperliquid, до 40×.</p></article>
+          <article class="feat switch-feat" role="tab" tabindex="-1" aria-selected="false" data-target="stocks"><span class="bar" aria-hidden="true"></span><canvas data-art="stack" aria-hidden="true"></canvas><h3>Акции</h3><p>Акции США, ончейн.</p></article>
+          <article class="feat switch-feat" role="tab" tabindex="-1" aria-selected="false" data-target="predict"><span class="bar" aria-hidden="true"></span><canvas data-art="target" aria-hidden="true"></canvas><h3>Прогнозы</h3><p>Ставки на события через Polymarket.</p></article>
+          <article class="feat switch-feat" role="tab" tabindex="-1" aria-selected="false" data-target="copyspot"><span class="bar" aria-hidden="true"></span><canvas data-art="links" aria-hidden="true"></canvas><h3>Копировать спот</h3><p>Повторяйте сделки других кошельков.</p></article>
+          <article class="feat switch-feat" role="tab" tabindex="-1" aria-selected="false" data-target="strategies"><span class="bar" aria-hidden="true"></span><canvas data-art="gears" aria-hidden="true"></canvas><h3>Стратегии</h3><p>Доход на стейблкоины и стейкинг.</p></article>
+          <article class="feat switch-feat" role="tab" tabindex="-1" aria-selected="false" data-target="news"><span class="bar" aria-hidden="true"></span><canvas data-art="feed" aria-hidden="true"></canvas><h3>Новости</h3><p>Что сегодня двигало рынок.</p></article>
         </div>
       </div>
     </div>
@@ -1402,9 +1406,8 @@ a { text-decoration-color: color-mix(in srgb, var(--link) 50%, transparent); }
     upd();
   }
 
-  /* ---------- wallet: the list drives the phone, and plays itself until touched */
-  var sw = document.getElementById("wallet-switch");
-  if (sw) {
+  /* ---------- wallet and trade: the list drives the phone, and plays itself until touched */
+  $$(".split.switch").forEach(function (sw) {
     var tabs = $$(".switch-feat", sw), screens = $$(".screen", sw), DUR = 6000, timer = 0, idx = 0, visible = false, hoverHeld = false;
     sw.style.setProperty("--dur", DUR + "ms");
     var select = function (i, user) {
@@ -1448,7 +1451,7 @@ a { text-decoration-color: color-mix(in srgb, var(--link) 50%, transparent); }
       if (visible) select(idx, false); else clearTimeout(timer);
     }, { threshold: 0.35 }).observe(sw);
     if (REDUCED) sw.classList.add("held");
-  }
+  });
 
   /* ---------- language: Russian is the page itself; the rest come from /i18n/<lang>.json,
      keyed by the Russian text, so the markup carries no keys. */

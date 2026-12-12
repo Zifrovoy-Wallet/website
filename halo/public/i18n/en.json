@@ -217,5 +217,16 @@
  "0,02 $": "$0.02",
  "Вчера в 18:42 вы обменяли 250 USDC на 0,0769 ETH в сети Base. Комиссия сети составила 2 цента, транзакция подтверждена.": "Yesterday at 18:42 you swapped 250 USDC for 0.0769 ETH on Base. The network fee was 2 cents, and the transaction is confirmed.",
  "3 инструмента · 1,8 с": "3 tools · 1.8 s",
- "3 инструмента · 1,6 с": "3 tools · 1.6 s"
+ "3 инструмента · 1,6 с": "3 tools · 1.6 s",
+ "Экран «Акции»: общий баланс акций, кнопки «Купить» и «Продать», список бумаг": "Stocks screen: total stock balance, Buy and Sell buttons, and the list of holdings",
+ "Экран «Акции» в оформлении «Сумерки»": "Stocks screen in the Dusk theme",
+ "Экран «Копировать прогнозистов»: список прогнозистов Polymarket": "Copy predictors screen: the list of Polymarket predictors",
+ "Экран «Копировать прогнозистов» в оформлении «Сумерки»": "Copy predictors screen in the Dusk theme",
+ "Экран «Копировать спот-трейдеров»: выбор сети и список трейдеров": "Copy spot traders screen: network choice and the list of traders",
+ "Экран «Копировать спот-трейдеров» в оформлении «Сумерки»": "Copy spot traders screen in the Dusk theme",
+ "Экран «Сейфы»: список сейфов Hyperliquid с доходом за месяц": "Vaults screen: Hyperliquid vaults with their return for the month",
+ "Экран «Сейфы» в оформлении «Сумерки»": "Vaults screen in the Dusk theme",
+ "Экран «Новости рынка»: лента за сегодня и вчера": "Market news screen: the feed for today and yesterday",
+ "Экран «Новости рынка» в оформлении «Сумерки»": "Market news screen in the Dusk theme",
+ "Что есть во вкладке «Торговля»": "What's in the Trade tab"
 }
