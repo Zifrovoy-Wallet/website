@@ -488,7 +488,17 @@ footer { border-top: 1px solid var(--rule); padding-block: 48px 40px; font-size:
 .agent-stage { position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(24px, 4vw, 56px); align-items: center;
   border-radius: 30px; background: var(--ground-2); border: 1px solid var(--rule); overflow: hidden; padding: clamp(28px, 4vw, 56px); padding-bottom: 0; min-height: 640px; --art-ground: var(--ground-2); }
 .agent-stage .stage-art { height: 38%; }
-.agent-stage .chat { position: relative; z-index: 2; align-self: center; padding-bottom: clamp(28px, 4vw, 56px); max-width: 560px; }
+.agent-stage .chats { position: relative; z-index: 2; align-self: center; display: grid; min-width: 0; }
+.agent-stage .chat { grid-area: 1 / 1; align-self: start; padding-bottom: clamp(28px, 4vw, 56px); max-width: 560px; width: 100%; }
+/* three example conversations share one cell, so the stage keeps the height of the tallest */
+html:not(.js) .chats > .chat + .chat { display: none; }
+.js .chats > .chat:not(.live) { visibility: hidden; }
+.card .cap { font: 400 11.5px/1.3 var(--mono); color: var(--ink-3); margin: 12px 0 4px; text-align: end; }
+/* figures stay left-to-right inside a right-to-left page, so the sign and the currency keep their side */
+.card .row .n:not(.pair), .card .row .n.pair > span { direction: ltr; unicode-bidi: isolate; }
+.card .row .n.pair { display: inline-flex; gap: 14px; }
+.card .lab + .row { margin-top: 12px; }
+.card .row .n .chg.down { color: var(--loss); }
 .agent-stage .card, .agent-stage .bubble { background: var(--surface); box-shadow: 0 20px 40px -28px var(--shade); }
 .agent-phone { position: relative; z-index: 1; align-self: end; display: grid; place-items: end center; margin-bottom: -14%; }
 .agent-phone .phone { --pw: clamp(250px, 23vw, 300px); }
@@ -1022,19 +1032,50 @@ a { text-decoration-color: color-mix(in srgb, var(--link) 50%, transparent); }
       </div>
       <div class="agent-stage" data-reveal>
         <canvas class="stage-art" data-art="horizon" data-args='{"sx":0.82,"sy":0.55,"base":0.6,"seed":19}' aria-hidden="true"></canvas>
-        <div class="chat seq" aria-label="Пример разговора с агентом">
+        <div class="chats">
+        <div class="chat seq live" aria-label="Пример разговора с агентом" data-tools="wallet_overview,token_price,chains">
           <span class="example-tag">Пример разговора</span>
           <p class="bubble">Сколько у меня всего денег во всех сетях?</p>
           <p class="typing" aria-hidden="true"><i></i><i></i><i></i></p>
           <p class="tool">3 инструмента · 2,4 с</p>
-          <div class="card">
+          <div class="card" data-split="65,35">
             <p class="lab"><span>Обзор кошелька</span><span>wallet_overview</span></p>
             <p class="fig">12 480,36 $</p>
-            <p class="row"><span>Base</span><span class="dots"></span><span class="n">10 194,20 $</span></p>
+            <p class="row"><span>Base</span><span class="dots"></span><span class="n">8 069,61 $</span></p>
             <p class="row"><span>Bitcoin</span><span class="dots"></span><span class="n">4 410,75 $</span></p>
           </div>
           <p class="answer">Почти половина стоимости держится в ETH на сети Base. Стейблкоинов хватит на комиссии примерно на год.</p>
           <p class="disclaim">Агент не даёт инвестиционных советов и может ошибаться. Решения принимаете вы.</p>
+        </div>
+        <div class="chat seq" aria-label="Пример разговора с агентом" data-tools="discovery,token_price,pairs">
+          <span class="example-tag">Пример разговора</span>
+          <p class="bubble">Что сейчас в тренде на Base?</p>
+          <p class="typing" aria-hidden="true"><i></i><i></i><i></i></p>
+          <p class="tool">3 инструмента · 1,8 с</p>
+          <div class="card">
+            <p class="lab"><span>В тренде на Base</span><span>discovery</span></p>
+            <p class="cap">Изменение цены за 24 ч · объём торгов</p>
+            <p class="row"><span>AERO</span><span class="dots"></span><span class="n pair"><span class="chg up">+6,2 %</span><span>48,2 млн $</span></span></p>
+            <p class="row"><span>cbBTC</span><span class="dots"></span><span class="n pair"><span class="chg up">+1,1 %</span><span>31,7 млн $</span></span></p>
+            <p class="row"><span>VIRTUAL</span><span class="dots"></span><span class="n pair"><span class="chg down">−3,4 %</span><span>22,9 млн $</span></span></p>
+          </div>
+          <p class="answer">Больше всего за сутки торговали AERO. VIRTUAL в списке благодаря объёму, хотя цена падает.</p>
+          <p class="disclaim">Агент не даёт инвестиционных советов и может ошибаться. Решения принимаете вы.</p>
+        </div>
+        <div class="chat seq" aria-label="Пример разговора с агентом" data-tools="transfers,tx_detail,token_price">
+          <span class="example-tag">Пример разговора</span>
+          <p class="bubble">Объясни мою последнюю транзакцию</p>
+          <p class="typing" aria-hidden="true"><i></i><i></i><i></i></p>
+          <p class="tool">3 инструмента · 1,6 с</p>
+          <div class="card">
+            <p class="lab"><span>Обмен · Base</span><span>tx_detail</span></p>
+            <p class="row"><span>Отдали</span><span class="dots"></span><span class="n">250,00 USDC</span></p>
+            <p class="row"><span>Получили</span><span class="dots"></span><span class="n">0,0769 ETH</span></p>
+            <p class="row"><span>Комиссия сети</span><span class="dots"></span><span class="n">0,02 $</span></p>
+          </div>
+          <p class="answer">Вчера в 18:42 вы обменяли 250 USDC на 0,0769 ETH в сети Base. Комиссия сети составила 2 цента, транзакция подтверждена.</p>
+          <p class="disclaim">Агент не даёт инвестиционных советов и может ошибаться. Решения принимаете вы.</p>
+        </div>
         </div>
         <div class="agent-phone">
           <div class="tilt"><div class="lean"><div class="bob"><div class="phone" style="--glint: -1.5s"><div class="scr">
@@ -1237,14 +1278,16 @@ a { text-decoration-color: color-mix(in srgb, var(--link) 50%, transparent); }
     $$(".feat").forEach(function (f) { bo.observe(f); });
   }
 
-  /* ---------- the agent conversation plays out once */
-  var chat = document.querySelector(".chat.seq");
-  if (chat) {
-    var kids = [].slice.call(chat.children), typing = chat.querySelector(".typing"), tool = chat.querySelector(".tool"), fig = chat.querySelector(".fig");
+  /* ---------- the agent: three example conversations take turns in one stage.
+     Each plays the same way: the question types itself out, the assistant thinks briefly, the tools
+     tick off, the card springs in, the answer streams word by word. They rotate while on screen. */
+  var chatBox = document.querySelector(".chats");
+  if (chatBox) {
+    var timers = [], after = function (ms, fn) { timers.push(setTimeout(fn, ms)); };
     var countUp = function (el) {
-      var fin = el.textContent, m = fin.match(/[\d][\d\s\u00a0\u202f.,]*\d/);
+      var fin = el.textContent, m = fin.match(/[\d][\d\s  .,]*\d/);
       if (!m) return;
-      var raw = m[0], en = /\.\d{2}$/.test(raw), num = parseFloat(raw.replace(/[\s\u00a0\u202f]/g, "").replace(en ? /,/g : /\./g, "").replace(",", "."));
+      var raw = m[0], en = /\.\d{2}$/.test(raw), num = parseFloat(raw.replace(/[\s  ]/g, "").replace(en ? /,/g : /\./g, "").replace(",", "."));
       var loc = en ? "en-US" : "ru-RU", t0 = performance.now();
       (function step(t) {
         var p = Math.min(1, (t - t0) / 700), e = 1 - Math.pow(1 - p, 3);
@@ -1252,27 +1295,10 @@ a { text-decoration-color: color-mix(in srgb, var(--link) 50%, transparent); }
         if (p < 1) requestAnimationFrame(step);
       })(t0);
     };
-    /* Print: quicker and livelier. The question types itself out, the assistant thinks briefly,
-       three tools tick off, the card springs in with a split bar, the answer streams word by word.
-       It replays while the section stays on screen. */
-    var bubble = chat.querySelector(".bubble"), card = chat.querySelector(".card"), answer = chat.querySelector(".answer");
-    var timers = [], after = function (ms, fn) { timers.push(setTimeout(fn, ms)); };
-    if (card && !card.querySelector(".split")) {
-      var split = document.createElement("div"); split.className = "split"; split.setAttribute("aria-hidden", "true");
-      split.innerHTML = '<i style="--w:70%"></i><i style="--w:30%"></i>';
-      card.insertBefore(split, card.querySelector(".row"));
-    }
-    if (tool && !chat.querySelector(".tools")) {
-      var tl = document.createElement("p"); tl.className = "tools"; tl.setAttribute("aria-hidden", "true");
-      tl.innerHTML = "<span>wallet_overview</span><span>token_prices</span><span>networks</span>";
-      tool.after(tl);
-    }
-    var tools = [].slice.call(chat.querySelectorAll(".tools span"));
     var typeOut = function (el, text, perChar) {
       el.textContent = ""; el.classList.add("caret");
       text.split("").forEach(function (ch, i) { after(i * perChar, function () { el.textContent += ch; }); });
       after(text.length * perChar + 60, function () { el.classList.remove("caret"); });
-      return text.length * perChar + 60;
     };
     var stream = function (el, html) {
       var words = el.textContent.split(/(\s+)/), out = "";
@@ -1280,38 +1306,58 @@ a { text-decoration-color: color-mix(in srgb, var(--link) 50%, transparent); }
       words.forEach(function (w, i) { after(i * 22, function () { out += w; el.textContent = out; }); });
       after(words.length * 22 + 30, function () { el.innerHTML = html; });
     };
-    var play = function () {
-      var q = bubble ? bubble.textContent : "", ansHTML = answer ? answer.innerHTML : "";
-      kids.concat(tools).forEach(function (k) { k.classList.remove("on", "done"); });
-      if (card) card.classList.remove("on");
-      var at = 0;
-      chat.querySelector(".example-tag").classList.add("on");
-      if (bubble) { after(at += 150, function () { bubble.classList.add("on"); }); var dur = 0; after(at, function () { typeOut(bubble, q, 16); }); at += q.length * 16 + 120; }
-      after(at, function () { typing.classList.add("on"); }); at += 520;
-      after(at, function () { typing.classList.remove("on"); tool.classList.add("on"); chat.querySelector(".tools").classList.add("on"); });
-      tools.forEach(function (t, i) { after(at + 120 + i * 150, function () { t.classList.add("on"); }); });
-      at += 120 + tools.length * 150 + 80;
-      after(at, function () { tool.classList.add("done"); });
-      at += 120;
-      after(at, function () { card.classList.add("on"); if (fig) countUp(fig); });
-      at += 650;
-      after(at, function () { answer.classList.add("on"); stream(answer, ansHTML); });
-      at += 900;
-      after(at, function () { chat.querySelector(".disclaim").classList.add("on"); });
-      return at;
-    };
-    var running = false, visible = false;
+    var scenes = [].slice.call(chatBox.querySelectorAll(".chat.seq")).map(function (chat) {
+      var kids = [].slice.call(chat.children), typing = chat.querySelector(".typing"), tool = chat.querySelector(".tool"), fig = chat.querySelector(".fig");
+      var bubble = chat.querySelector(".bubble"), card = chat.querySelector(".card"), answer = chat.querySelector(".answer");
+      var tag = chat.querySelector(".example-tag"), disclaim = chat.querySelector(".disclaim");
+      var parts = card.getAttribute("data-split");
+      if (parts) {
+        var split = document.createElement("div"); split.className = "split"; split.setAttribute("aria-hidden", "true");
+        split.innerHTML = parts.split(",").map(function (w) { return '<i style="--w:' + w + '%"></i>'; }).join("");
+        card.insertBefore(split, card.querySelector(".row"));
+      }
+      var tl = document.createElement("p"); tl.className = "tools"; tl.setAttribute("aria-hidden", "true");
+      tl.innerHTML = (chat.getAttribute("data-tools") || "").split(",").map(function (n) { return "<span>" + n + "</span>"; }).join("");
+      tool.after(tl);
+      var tools = [].slice.call(tl.children);
+      tag.classList.add("on");
+      var play = function () {
+        var q = bubble.textContent, ansHTML = answer.innerHTML;
+        kids.concat(tools, [tl]).forEach(function (k) { if (k !== tag) k.classList.remove("on", "done"); });
+        var at = 150;
+        after(at, function () { bubble.classList.add("on"); typeOut(bubble, q, 16); }); at += q.length * 16 + 120;
+        after(at, function () { typing.classList.add("on"); }); at += 520;
+        after(at, function () { typing.classList.remove("on"); tool.classList.add("on"); tl.classList.add("on"); });
+        tools.forEach(function (t, i) { after(at + 120 + i * 150, function () { t.classList.add("on"); }); });
+        at += 120 + tools.length * 150 + 80;
+        after(at, function () { tool.classList.add("done"); });
+        at += 120;
+        after(at, function () { card.classList.add("on"); if (fig) countUp(fig); });
+        at += 650;
+        after(at, function () { answer.classList.add("on"); stream(answer, ansHTML); });
+        at += 900;
+        after(at, function () { disclaim.classList.add("on"); });
+        return at;
+      };
+      var still = function () { kids.concat(tools, [tl]).forEach(function (k) { if (k !== typing) k.classList.add("on"); }); tool.classList.add("done"); };
+      return { chat: chat, kids: kids, tag: tag, play: play, still: still };
+    });
+    var running = false, visible = false, turn = 0;
+    var show = function (sc) { scenes.forEach(function (o) { o.chat.classList.toggle("live", o === sc); if (o === sc) o.chat.removeAttribute("aria-hidden"); else o.chat.setAttribute("aria-hidden", "true"); }); };
     var loop = function () {
       if (!visible) { running = false; return; }
       running = true;
-      var total = play();
+      var sc = scenes[turn % scenes.length];
+      show(sc);
+      var total = sc.play();
       after(total + 5200, function () {
-        kids.forEach(function (k) { if (!k.classList.contains("example-tag")) k.classList.add("out"); });
-        after(420, function () { kids.forEach(function (k) { k.classList.remove("out"); }); loop(); });
+        sc.kids.forEach(function (k) { if (k !== sc.tag) k.classList.add("out"); });
+        after(420, function () { sc.kids.forEach(function (k) { k.classList.remove("out"); if (k !== sc.tag) k.classList.remove("on"); }); turn++; loop(); });
       });
     };
-    if (REDUCED || !("IntersectionObserver" in window)) { kids.forEach(function (k) { if (k !== typing) k.classList.add("on"); }); if (tool) tool.classList.add("done"); tools.forEach(function (t) { t.classList.add("on"); }); }
-    else new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible && !running) loop(); }, { threshold: 0.35 }).observe(chat);
+    show(scenes[0]);
+    if (REDUCED || !("IntersectionObserver" in window)) scenes[0].still();
+    else new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible && !running) loop(); }, { threshold: 0.35 }).observe(chatBox);
   }
 
   /* ---------- phones lean toward the pointer */
