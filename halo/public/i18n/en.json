@@ -18,8 +18,6 @@
  "<small>Hyperliquid</small>Перпы до 40×": "<small>Hyperliquid</small>Perps up to 40×",
  "<span class=\"rules\" aria-hidden=\"true\"><i></i><i></i><i></i></span>Коротко": "<span class=\"rules\" aria-hidden=\"true\"><i></i><i></i><i></i></span>At a glance",
  "Сети": "Networks",
- "Хранение": "Custody",
- "0 копий": "0 copies",
  "Перпы": "Perps",
  "до 40×": "up to 40×",
  "Лонг и шорт прямо из кошелька.": "Long and short right from your wallet.",
@@ -66,7 +64,6 @@
  "Больше этой суммы не тронет": "Won't touch more than this",
  "Остановить все": "Stop all",
  "<span class=\"rules\" aria-hidden=\"true\"><i></i><i></i><i></i></span>Копитрейдинг": "<span class=\"rules\" aria-hidden=\"true\"><i></i><i></i><i></i></span>Copy trading",
- "Повторяйте сделки тех, за кем следите.": "Repeat the trades of people you follow.",
  "Средства": "Funds",
  "Стоп": "Stop",
  "<b>«Остановить все»</b> отключает копирование одной кнопкой.": "<b>“Stop all”</b> turns copying off with one button.",
@@ -163,7 +160,6 @@
  "Главное до установки.": "The essentials.",
  "Сети, рынки и способы входа. Ключи остаются на вашем телефоне.": "Networks, markets and sign-in. Your keys stay on your phone.",
  "Один баланс на все сети. Свои RPC — в настройках.": "One balance across every network. Add your own RPC in settings.",
- "Ключи только на вашем телефоне. У нас их нет.": "Your keys live on your phone. We don't have them.",
  "Ставки на события в той же вкладке.": "Bet on real-world events, same tab.",
  "Комиссию за обмен платите в USDC или USDT.": "Pay swap fees in USDC or USDT.",
  "Проверка личности": "Sign-up",
@@ -196,5 +192,9 @@
  "Нет. Документы не нужны.": "No. No documents needed.",
  "Скоро в App Store. Напишите на hi@zifrovoy.com, и мы сообщим о запуске.": "Soon, on the App Store. Email hi@zifrovoy.com and we'll tell you when it's live.",
  "Напишите нам, и мы сообщим, когда можно будет установить.": "Write to us and we'll tell you when it's live.",
- "Храните, обменивайте и торгуйте криптой. Ключи остаются у вас.": "Hold, swap and trade crypto. Your keys stay with you."
+ "Храните, обменивайте и торгуйте криптой. Ключи остаются у вас.": "Hold, swap and trade crypto. Your keys stay with you.",
+ "Ключи": "Keys",
+ "у вас": "yours",
+ "На вашем телефоне. Копии у нас нет.": "On your phone. We keep no copy.",
+ "Копируйте лучших трейдеров.": "Copy the top traders."
 }
