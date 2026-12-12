@@ -490,6 +490,9 @@ footer { border-top: 1px solid var(--rule); padding-block: 48px 40px; font-size:
 .agent-stage .stage-art { height: 38%; }
 .agent-stage .chats { position: relative; z-index: 2; align-self: center; display: grid; min-width: 0; }
 .agent-stage .chat { grid-area: 1 / 1; align-self: start; padding-bottom: clamp(28px, 4vw, 56px); max-width: 560px; width: 100%; }
+/* a sparse dot field in the side margins of a few sections: dense at the edges, clear behind the text */
+[data-dither-bg] { position: relative; isolation: isolate; }
+[data-dither-bg] > .bg-dither { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 /* three example conversations share one cell, so the stage keeps the height of the tallest */
 html:not(.js) .chats > .chat + .chat { display: none; }
 .js .chats > .chat:not(.live) { visibility: hidden; }
@@ -877,7 +880,7 @@ a { text-decoration-color: color-mix(in srgb, var(--link) 50%, transparent); }
     <div class="horizon-band"><canvas data-art="horizon" data-args='{"sx":0.56,"sy":0.42,"base":0.5,"seed":7}' data-live aria-hidden="true"></canvas></div>
   </section>
 
-  <section class="ledger-sec" aria-labelledby="ledger-h">
+  <section class="ledger-sec" aria-labelledby="ledger-h" data-dither-bg>
     <div class="wrap">
       <div class="sec-head" style="margin-bottom:0">
         <div data-reveal>
@@ -1091,7 +1094,7 @@ a { text-decoration-color: color-mix(in srgb, var(--link) 50%, transparent); }
     </div>
   </section>
 
-  <section class="sec" id="safety" aria-labelledby="safety-h">
+  <section class="sec" id="safety" aria-labelledby="safety-h" data-dither-bg>
     <div class="wrap">
       <div class="sec-head">
         <div>
@@ -1174,7 +1177,7 @@ a { text-decoration-color: color-mix(in srgb, var(--link) 50%, transparent); }
     </div>
   </section>
 
-  <section class="close" aria-labelledby="close-h">
+  <section class="close" aria-labelledby="close-h" data-dither-bg>
     <div class="wrap">
       <p class="kicker" style="justify-content:center"><span class="rules" aria-hidden="true"><i></i><i></i><i></i></span>Скоро в App Store</p>
       <h2 id="close-h" class="h2" style="margin-top:20px">Все активы.<br>Один кошелёк.</h2>
@@ -1363,6 +1366,51 @@ a { text-decoration-color: color-mix(in srgb, var(--link) 50%, transparent); }
     if (REDUCED || !("IntersectionObserver" in window)) scenes[0].still();
     else new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible && !running) loop(); }, { threshold: 0.35 }).observe(chatBox);
   }
+
+  /* ---------- background dither: a still field of small dots on an 8px grid. A hash decides each dot,
+     the chance rises toward the left and right edges and is zero behind the text. Drawn once per size and theme. */
+  (function () {
+    var hosts = $$("[data-dither-bg]");
+    if (!hosts.length) return;
+    var hash = function (x, y, k) { var n = Math.sin(x * 127.1 + y * 311.7 + k * 74.7) * 43758.5453; return n - Math.floor(n); };
+    var smooth = function (a, b, v) { var t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
+    var noise = function (x, y) {
+      var xi = Math.floor(x), yi = Math.floor(y), fx = x - xi, fy = y - yi, ux = fx * fx * (3 - 2 * fx), uy = fy * fy * (3 - 2 * fy);
+      var a = hash(xi, yi, 9), b = hash(xi + 1, yi, 9), c = hash(xi, yi + 1, 9), d = hash(xi + 1, yi + 1, 9);
+      return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
+    };
+    var draw = function (host, k) {
+      var cv = host.querySelector(".bg-dither"), w = host.clientWidth, h = host.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
+      if (!w || !h) return;
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+      var g = cv.getContext("2d"), cs = getComputedStyle(root);
+      var ink = cs.getPropertyValue("--ink").trim() || "#F4F5F7", blue = cs.getPropertyValue("--dot-blue").trim() || "#003BFF", aqua = cs.getPropertyValue("--dot-aqua").trim() || "#3FD0E8";
+      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
+      var STEP = 8, DOT = 1.6, clear = w < 860 ? 0.8 : 0.52, half = w / 2;
+      for (var iy = 0, y = 4; y < h; iy++, y += STEP) {
+        var fade = smooth(0, 90, y) * smooth(0, 120, h - y);
+        if (!fade) continue;
+        for (var ix = 0, x = 4; x < w; ix++, x += STEP) {
+          var edge = smooth(clear, 1, Math.abs(x - half) / half);
+          if (!edge) continue;
+          var chance = edge * edge * 0.6 * (0.25 + noise(ix / 11 + k * 7, iy / 11)) * fade;
+          if (hash(ix, iy, k) >= chance) continue;
+          var c = hash(ix, iy, k + 3);
+          if (c < 0.05) { g.fillStyle = blue; g.globalAlpha = 0.8; }
+          else if (c < 0.09) { g.fillStyle = aqua; g.globalAlpha = 0.7; }
+          else { g.fillStyle = ink; g.globalAlpha = 0.1 + 0.26 * hash(ix, iy, k + 5); }
+          g.fillRect(x, y, DOT, DOT);
+        }
+      }
+    };
+    hosts.forEach(function (host, k) {
+      var cv = document.createElement("canvas"); cv.className = "bg-dither"; cv.setAttribute("aria-hidden", "true");
+      host.insertBefore(cv, host.firstChild);
+      var raf = 0, again = function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(function () { draw(host, k + 1); }); };
+      if ("ResizeObserver" in window) new ResizeObserver(again).observe(host); else { again(); window.addEventListener("resize", again); }
+      new MutationObserver(again).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+    });
+  })();
 
   /* ---------- phones lean toward the pointer */
   if (FINE && !REDUCED) $$(".lean").forEach(function (lean) {
