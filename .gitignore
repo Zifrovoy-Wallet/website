@@ -25,3 +25,15 @@ dist-ssr
 .env
 .env.*
 !.env.example
+
+# graft's local graph cache — regenerable, not committed (run `graft build`).
+/graft/
+
+# Bank-facing commercial material (proposals, pitches, term sheets, Q&A).
+# This repo is public: these stay on the owner's machine only.
+/deck/
+/Zifrovoy — Ответы на вопросы*
+
+# dithercn installs its assistant skill docs here; not site source.
+/print-lab/src/.claude/
+/print-lab/src/.agents/
