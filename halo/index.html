@@ -833,6 +833,7 @@ a { text-decoration-color: color-mix(in srgb, var(--link) 50%, transparent); }
       <button type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Язык"><span id="lang-code">RU</span><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5l3 3 3-3"/></svg></button>
       <ul role="listbox" aria-label="Язык">
         <li><button type="button" data-lang="ru">Русский<span>RU</span></button></li>
+        <li><button type="button" data-lang="uk">Українська<span>UA</span></button></li>
         <li><button type="button" data-lang="kk">Қазақша<span>KK</span></button></li>
         <li><button type="button" data-lang="ky">Кыргызча<span>KY</span></button></li>
         <li><button type="button" data-lang="uz">Oʻzbekcha<span>UZ</span></button></li>
@@ -1503,7 +1504,7 @@ a { text-decoration-color: color-mix(in srgb, var(--link) 50%, transparent); }
 
   /* ---------- language: Russian is the page itself; the rest come from /i18n/<lang>.json,
      keyed by the Russian text, so the markup carries no keys. */
-  var LANGS = ["ru", "kk", "ky", "uz", "en", "ar"], cache = {}, dict = null, cur = "ru";
+  var LANGS = ["ru", "uk", "kk", "ky", "uz", "en", "ar"], cache = {}, dict = null, cur = "ru";
   var SKIP = /^(SCRIPT|STYLE|CANVAS|SVG|IMG|BR)$/;
   var units = [];
   (function collect(el) {
@@ -1531,7 +1532,7 @@ a { text-decoration-color: color-mix(in srgb, var(--link) 50%, transparent); }
     attrs.forEach(function (u) { u.el.setAttribute(u.a, T(u.ru)); });
     document.title = T(heads.title); if (metaDesc) metaDesc.content = T(heads.desc);
     root.setAttribute("lang", lang); root.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
-    var code = document.getElementById("lang-code"); if (code) code.textContent = lang.toUpperCase();
+    var code = document.getElementById("lang-code"); if (code) code.textContent = lang === "uk" ? "UA" : lang.toUpperCase();
     $$("[data-lang]").forEach(function (b) { b.setAttribute("aria-current", b.getAttribute("data-lang") === lang ? "true" : "false"); });
     root.setAttribute("data-theme", root.getAttribute("data-theme") || "light"); /* re-label Day/Dusk */
     try { localStorage.setItem("zifra.lang", lang); } catch (e) {}
@@ -1560,9 +1561,9 @@ a { text-decoration-color: color-mix(in srgb, var(--link) 50%, transparent); }
   }
   var q = (location.search.match(/[?&]lang=([a-z]{2})/) || [])[1], saved = null;
   try { saved = localStorage.getItem("zifra.lang"); } catch (e) {}
-  /* Russian unless chosen; a phone set to Kazakh, Kyrgyz, Uzbek or Arabic opens in that language. */
+  /* Russian unless chosen; a phone set to Ukrainian, Kazakh, Kyrgyz, Uzbek or Arabic opens in that language. */
   var nav = (navigator.language || "ru").slice(0, 2).toLowerCase();
-  var start = q || saved || (["kk", "ky", "uz", "ar"].indexOf(nav) >= 0 ? nav : "ru");
+  var start = q || saved || (["uk", "kk", "ky", "uz", "ar"].indexOf(nav) >= 0 ? nav : "ru");
   if (start !== "ru") setLang(start); else apply("ru", null);
 })();
 </script>
