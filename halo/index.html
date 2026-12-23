@@ -312,7 +312,7 @@ p { margin: 0; }
 .close-band canvas { width: 100%; height: 100%; display: block; }
 
 footer { border-top: 1px solid var(--rule); padding-block: 48px 40px; font-size: 14px; color: var(--ink-2); }
-.foot { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)); gap: 36px; }
+.foot { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 36px; }
 .foot h4 { margin: 0 0 14px; font: 500 11px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); }
 .foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .foot ul a { text-decoration: none; }
@@ -320,7 +320,8 @@ footer { border-top: 1px solid var(--rule); padding-block: 48px 40px; font-size:
 .co { margin-top: 16px; font: 400 12px/1.7 var(--mono); color: var(--ink-3); }
 .co b { color: var(--ink-2); font-weight: 500; }
 .base { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: space-between; font: 400 12px/1.5 var(--mono); color: var(--ink-3); }
-@media (max-width: 760px) { .foot { grid-template-columns: 1fr 1fr; } .foot > div:first-child { grid-column: 1 / -1; } }
+@media (max-width: 760px) { .foot { grid-template-columns: 1fr 1fr 1fr; } .foot > div:first-child { grid-column: 1 / -1; } }
+@media (max-width: 420px) { .foot { grid-template-columns: 1fr 1fr; } }
 
 
 /* ============================================================ motion + v2 */
@@ -842,7 +843,7 @@ a { text-decoration-color: color-mix(in srgb, var(--link) 50%, transparent); }
       </ul>
     </div>
     <button class="mode" id="mode" type="button" aria-label="Переключить оформление"><span class="disc" aria-hidden="true"></span><span id="mode-name">День</span></button>
-    <a class="btn btn-ink" href="#start">Как начать</a>
+    <a class="btn btn-ink" href="https://testflight.apple.com/join/SMFTR96G" target="_blank" rel="noopener">Бета для iPhone</a>
   </div>
 </header>
 
@@ -854,16 +855,15 @@ a { text-decoration-color: color-mix(in srgb, var(--link) 50%, transparent); }
         <h1 id="hero-h">Все активы.<br><span class="thin">Один кошелёк.</span></h1>
         <p class="lead">Храните, обменивайте и торгуйте криптой в одном приложении. Ключи остаются у вас.</p>
         <div class="ctas">
-          <a class="btn btn-ink" href="#start">Как начать
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="btn btn-ghost" href="#wallet">Что внутри</a>
+          <a class="btn btn-ink" href="https://testflight.apple.com/join/SMFTR96G" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11.2 8.5c0-1.6 1.3-2.3 1.4-2.4-.8-1.1-1.9-1.3-2.3-1.3-1-.1-1.9.6-2.4.6-.5 0-1.3-.6-2.1-.6-1.1 0-2.1.6-2.6 1.6-1.1 1.9-.3 4.8.8 6.3.5.8 1.1 1.6 1.9 1.6.8 0 1-.5 2-.5s1.2.5 2 .5c.8 0 1.3-.8 1.8-1.5.6-.8.8-1.6.8-1.7 0 0-1.3-.6-1.3-2.6zM9.7 3.8c.4-.5.7-1.2.6-1.9-.6 0-1.4.4-1.8.9-.4.4-.7 1.1-.6 1.8.7.1 1.4-.3 1.8-.8z"/></svg><span>Установить бету</span></a>
+          <a class="btn btn-ghost" href="#start">Как начать</a>
         </div>
         <ul class="hero-stats">
           <li><b>5</b><span>сетей в одном балансе</span></li>
           <li><b>40×</b><span>плечо на перпах Hyperliquid</span></li>
           <li><b>0</b><span>копий ваших ключей у Zifra</span></li>
         </ul>
-        <p class="hero-note">Скоро в App Store · ранний доступ</p>
+        <p class="hero-note">Бета для iPhone в TestFlight · скоро в App Store</p>
       </div>
       <div class="hero-phone" data-reveal="phone" style="--d:150ms">
         <div class="orbit" aria-hidden="true"><div class="ring"><span style="--a:0deg"><img src="/icons/ethereum.svg" alt=""></span><span style="--a:72deg"><img src="/icons/base.svg" alt=""></span><span style="--a:144deg"><img src="/icons/usdc.svg" alt=""></span><span style="--a:216deg"><img src="/icons/bitcoin.svg" alt=""></span><span style="--a:288deg"><img src="/icons/hyperliquid.svg" alt=""></span></div><div class="ring r2"><span style="--a:36deg"><img src="/icons/arbitrum.svg" alt=""></span><span style="--a:156deg"><img src="/icons/optimism.svg" alt=""></span><span style="--a:276deg"><img src="/icons/sol.svg" alt=""></span></div></div>
@@ -1173,19 +1173,19 @@ a { text-decoration-color: color-mix(in srgb, var(--link) 50%, transparent); }
         <details><summary>Нужно ли подтверждать личность?<span class="pm" aria-hidden="true"></span></summary>
           <p class="a">Нет. Документы не нужны.</p></details>
         <details><summary>Когда можно установить?<span class="pm" aria-hidden="true"></span></summary>
-          <p class="a">Скоро в App Store. Напишите на hi@zifrovoy.com, и мы сообщим о запуске.</p></details>
+          <p class="a">Уже сейчас: бета для iPhone через <a href="https://testflight.apple.com/join/SMFTR96G" target="_blank" rel="noopener">TestFlight</a>. В App Store приложение появится скоро.</p></details>
       </div>
     </div>
   </section>
 
   <section class="close" aria-labelledby="close-h" data-dither-bg>
     <div class="wrap">
-      <p class="kicker" style="justify-content:center"><span class="rules" aria-hidden="true"><i></i><i></i><i></i></span>Скоро в App Store</p>
+      <p class="kicker" style="justify-content:center"><span class="rules" aria-hidden="true"><i></i><i></i><i></i></span>Бета в TestFlight</p>
       <h2 id="close-h" class="h2" style="margin-top:20px">Все активы.<br>Один кошелёк.</h2>
-      <p class="lead">Напишите нам, и мы сообщим, когда можно будет установить.</p>
+      <p class="lead">Установите бету на iPhone. Вопросы и отзывы присылайте в чат или на hi@zifrovoy.com.</p>
       <div class="ctas">
-        <span class="mail">hi@zifrovoy.com</span>
-        <a class="btn btn-ink" href="mailto:hi@zifrovoy.com">Написать</a>
+        <a class="btn btn-ink" href="https://testflight.apple.com/join/SMFTR96G" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11.2 8.5c0-1.6 1.3-2.3 1.4-2.4-.8-1.1-1.9-1.3-2.3-1.3-1-.1-1.9.6-2.4.6-.5 0-1.3-.6-2.1-.6-1.1 0-2.1.6-2.6 1.6-1.1 1.9-.3 4.8.8 6.3.5.8 1.1 1.6 1.9 1.6.8 0 1-.5 2-.5s1.2.5 2 .5c.8 0 1.3-.8 1.8-1.5.6-.8.8-1.6.8-1.7 0 0-1.3-.6-1.3-2.6zM9.7 3.8c.4-.5.7-1.2.6-1.9-.6 0-1.4.4-1.8.9-.4.4-.7 1.1-.6 1.8.7.1 1.4-.3 1.8-.8z"/></svg><span>Установить бету</span></a>
+        <a class="btn btn-ghost" href="https://t.me/zifra_chat" target="_blank" rel="noopener">Чат в Telegram</a>
       </div>
     </div>
     <div class="close-band"><span class="sunglow" aria-hidden="true"></span>
@@ -1215,6 +1215,10 @@ a { text-decoration-color: color-mix(in srgb, var(--link) 50%, transparent); }
       <div>
         <h4>Компания</h4>
         <ul><li><a href="#start">Как начать</a></li><li><a href="#faq">Вопросы</a></li><li><a href="#safety">Защита</a></li><li><span>hi@zifrovoy.com</span></li></ul>
+      </div>
+      <div>
+        <h4>Соцсети</h4>
+        <ul><li><a href="https://t.me/zifra_wallet" target="_blank" rel="noopener">Telegram</a></li><li><a href="https://t.me/zifra_chat" target="_blank" rel="noopener">Чат в Telegram</a></li><li><a href="https://www.instagram.com/zifra_wallet/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://x.com/Zifra_wallet" target="_blank" rel="noopener">X</a></li></ul>
       </div>
     </div>
     <div class="base"><span>© 2026 Zifra. Все права защищены.</span><span><a href="/terms">Условия использования</a> · <a href="/privacy">Политика конфиденциальности</a></span></div>
