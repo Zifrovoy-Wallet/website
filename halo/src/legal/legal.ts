@@ -1,9 +1,9 @@
 /* Terms / Privacy: language picker and Day/Dusk toggle (same storage keys and
-   values as the landing page) and the contents rail that follows the reading
-   position. */
+   values as the landing page), the print behind the title, and the contents
+   rail that follows the reading position. */
 
 const root = document.documentElement;
-const STORE = "zifrovoy.mode";
+const STORE = "zifra.print.mode";
 
 /* ------------------------------------------------ language
    Same mechanism as index.html: the page is written in Russian and
@@ -98,7 +98,7 @@ if (picker) {
 /* ------------------------------------------------ Day / Dusk */
 const modeBtn = document.getElementById("mode");
 const modeName = document.getElementById("mode-name");
-const isDusk = () => root.getAttribute("data-theme") === "dark";
+const isDusk = () => root.getAttribute("data-theme") !== "light"; // Dusk is the default
 
 function syncMode() {
   const d = isDusk();
@@ -129,6 +129,43 @@ syncMode();
   const start = q || saved || (["uk", "kk", "ky", "uz", "ar"].includes(nav) ? nav : "ru");
   if (start !== "ru") setLang(start);
   else applyLang("ru", null);
+}
+
+/* ------------------------------------------------ the print behind the title
+   The wallet's balance plate on the 45° lattice: a quiet field, then Blue dots
+   that grow until they touch, with an Aqua rim. Static (nothing on this page
+   moves by itself); drawn again when the size or the theme changes. */
+const art = document.querySelector<HTMLCanvasElement>(".legal-art");
+function drawArt() {
+  const c = art?.getContext("2d");
+  if (!art || !c) return;
+  const W = art.clientWidth, H = art.clientHeight;
+  if (!W || !H) return; // hidden on narrow screens
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  art.width = Math.round(W * dpr);
+  art.height = Math.round(H * dpr);
+  c.scale(dpr, dpr);
+  const css = getComputedStyle(root);
+  const ink = (n: string) => css.getPropertyValue(n).trim();
+  const field = ink("--rule-2"), blue = ink("--dot-blue"), aqua = ink("--dot-aqua");
+  const px = W * 0.8, py = H * 0.5, r = Math.min(W * 0.36, H * 0.72);
+  const half = 6; // half the lattice step: rows 6 apart, every second row shifted by 6
+  for (let row = 0, y = 0; y < H + half; row++, y += half) {
+    for (let x = row % 2 ? half : 0; x < W + half; x += half * 2) {
+      // an octagon's distance, as the wallet's plate is cut: 1 in the middle, 0 at the rim
+      const dx = Math.abs(x - px), dy = Math.abs(y - py);
+      const depth = 1 - Math.max(dx, dy, (dx + dy) * 0.72) / r;
+      const plate = depth > 0;
+      c.fillStyle = !plate ? field : depth < 0.24 ? aqua : blue;
+      c.beginPath();
+      c.arc(x, y, plate ? 1 + 3.3 * Math.min(1, depth * 1.6) : 0.8, 0, Math.PI * 2);
+      c.fill();
+    }
+  }
+}
+if (art) {
+  new ResizeObserver(drawArt).observe(art);
+  new MutationObserver(drawArt).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
 }
 
 /* ------------------------------------------------ contents */
