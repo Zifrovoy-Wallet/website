@@ -12,7 +12,8 @@ const ADDRESS = "5, 18 per. Klubny, Bishkek, Kyrgyz Republic";
 const DUNS = "44-756-0123";
 const EMAIL = "hi@zifrovoy.com";
 const WEBSITE = "https://zifrovoy.com";
-const EFFECTIVE = "June 20, 2026";
+const PRIVACY_EFFECTIVE = "January 2, 2027";
+const TERMS_EFFECTIVE = "June 20, 2026";
 
 function H({ id, children }: { id?: string; children: React.ReactNode }) {
   return (
@@ -60,14 +61,14 @@ export function LegalPage({ kind }: { kind: "terms" | "privacy" }) {
   );
 }
 
-function Title({ eyebrow, title }: { eyebrow: string; title: string }) {
+function Title({ eyebrow, title, effective }: { eyebrow: string; title: string; effective: string }) {
   return (
     <>
       <p className="text-black/40 text-xs uppercase tracking-[0.18em] mb-3">{eyebrow}</p>
       <h1 className="text-black text-4xl md:text-5xl font-medium leading-tight" style={{ letterSpacing: "-0.03em" }}>
         {title}
       </h1>
-      <p className="text-black/50 text-sm mt-4">Effective: {EFFECTIVE}</p>
+      <p className="text-black/50 text-sm mt-4">Effective: {effective}</p>
     </>
   );
 }
@@ -76,7 +77,7 @@ function Title({ eyebrow, title }: { eyebrow: string; title: string }) {
 function Privacy() {
   return (
     <article>
-      <Title eyebrow="Legal" title="Privacy Policy" />
+      <Title eyebrow="Legal" title="Privacy Policy" effective={PRIVACY_EFFECTIVE} />
 
       <P>
         This Privacy Policy for {COMPANY} (doing business as {DBA} wallet) ("{DBA}", "we", "us", or
@@ -215,7 +216,7 @@ function Privacy() {
 function Terms() {
   return (
     <article>
-      <Title eyebrow="Legal" title="Terms of Use" />
+      <Title eyebrow="Legal" title="Terms of Use" effective={TERMS_EFFECTIVE} />
 
       <P>
         Thank you for using the {DBA} Wallet! Our Privacy Policy explains how we collect and use
