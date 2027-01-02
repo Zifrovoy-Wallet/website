@@ -54,7 +54,9 @@
       help: ["Нічого не відкрилося?", "Оновіть Zifra", " і спробуйте ще раз."]
     }
   };
-  var own = (navigator.language || "en").slice(0, 2);
+  var own = null;
+  try { own = localStorage.getItem("zifra.lang"); } catch (e) {}
+  own = own || (navigator.language || "en").slice(0, 2);
   var lang = own === "uk" ? "uk" : /^(ru|be|kk|ky|uz)$/.test(own) ? "ru" : "en";
   // an iPad calls itself a Mac
   var phone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
