@@ -105,7 +105,7 @@ export function AiEngineConsole() {
             className="ml-3 text-white/40 text-xs font-mono"
             style={{ letterSpacing: "0.04em" }}
           >
-            zifrovoy-ai-engine
+            zifra-ai-engine
           </span>
           <span className="ml-auto inline-flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />

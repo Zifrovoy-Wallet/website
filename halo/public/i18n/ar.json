@@ -90,7 +90,7 @@
   "Начните": "ابدأ",
   "<span class=\"rules\" aria-hidden=\"true\"><i></i><i></i><i></i></span>Вопросы": "<span class=\"rules\" aria-hidden=\"true\"><i></i><i></i><i></i></span>الأسئلة",
   "Частые вопросы.": "أسئلة شائعة.",
-  "Не нашли ответ? Напишите на <span class=\"mono\">hi@zifrovoy.com</span>.": "لم تجد إجابة؟ راسلنا على <span class=\"mono\">hi@zifrovoy.com</span>.",
+  "Не нашли ответ? Напишите на <span class=\"mono\">hi@zifra.ai</span>.": "لم تجد إجابة؟ راسلنا على <span class=\"mono\">hi@zifra.ai</span>.",
   "Что такое Zifra?<span class=\"pm\" aria-hidden=\"true\"></span>": "ما هي Zifra؟<span class=\"pm\" aria-hidden=\"true\"></span>",
   "Кто хранит мои ключи?<span class=\"pm\" aria-hidden=\"true\"></span>": "من يحتفظ بمفاتيحي؟<span class=\"pm\" aria-hidden=\"true\"></span>",
   "Какие сети поддерживаются?<span class=\"pm\" aria-hidden=\"true\"></span>": "ما الشبكات المدعومة؟<span class=\"pm\" aria-hidden=\"true\"></span>",
@@ -227,7 +227,7 @@
   "Бета для iPhone в TestFlight · скоро в App Store": "نسخة iPhone التجريبية على TestFlight · قريبًا على App Store",
   "Уже сейчас: бета для iPhone через <a href=\"https://testflight.apple.com/join/SMFTR96G\" target=\"_blank\" rel=\"noopener\">TestFlight</a>. В App Store приложение появится скоро.": "متاحة الآن: النسخة التجريبية لـ iPhone عبر <a href=\"https://testflight.apple.com/join/SMFTR96G\" target=\"_blank\" rel=\"noopener\">TestFlight</a>. وسيصل التطبيق إلى App Store قريبًا.",
   "<span class=\"rules\" aria-hidden=\"true\"><i></i><i></i><i></i></span>Бета в TestFlight": "<span class=\"rules\" aria-hidden=\"true\"><i></i><i></i><i></i></span>نسخة تجريبية على TestFlight",
-  "Установите бету на iPhone. Вопросы и отзывы присылайте в чат или на hi@zifrovoy.com.": "ثبّت النسخة التجريبية على iPhone. أرسل أسئلتك وملاحظاتك إلى الدردشة أو إلى hi@zifrovoy.com.",
+  "Установите бету на iPhone. Вопросы и отзывы присылайте в чат или на hi@zifra.ai.": "ثبّت النسخة التجريبية على iPhone. أرسل أسئلتك وملاحظاتك إلى الدردشة أو إلى hi@zifra.ai.",
   "Чат в Telegram": "الدردشة على Telegram",
   "Соцсети": "التواصل الاجتماعي"
 }
