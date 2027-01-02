@@ -73,7 +73,7 @@ export function FaqSection() {
             </div>
             <div className="flex gap-2 shrink-0">
               <a
-                href="mailto:hi@zifrovoy.com"
+                href="mailto:hi@zifra.ai"
                 aria-label="Email"
                 className="w-12 h-12 rounded-full bg-[var(--cta-bg)] text-white flex items-center justify-center hover:bg-[var(--cta-bg-hover)] hover:-translate-y-0.5 transition-all duration-300"
               >

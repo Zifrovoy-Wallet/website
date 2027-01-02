@@ -90,7 +90,7 @@
  "Начните": "Баштаңыз",
  "<span class=\"rules\" aria-hidden=\"true\"><i></i><i></i><i></i></span>Вопросы": "<span class=\"rules\" aria-hidden=\"true\"><i></i><i></i><i></i></span>Суроолор",
  "Частые вопросы.": "Көп берилүүчү суроолор.",
- "Не нашли ответ? Напишите на <span class=\"mono\">hi@zifrovoy.com</span>.": "Жооп таппадыңызбы? <span class=\"mono\">hi@zifrovoy.com</span> дарегине жазыңыз.",
+ "Не нашли ответ? Напишите на <span class=\"mono\">hi@zifra.ai</span>.": "Жооп таппадыңызбы? <span class=\"mono\">hi@zifra.ai</span> дарегине жазыңыз.",
  "Что такое Zifra?<span class=\"pm\" aria-hidden=\"true\"></span>": "Zifra деген эмне?<span class=\"pm\" aria-hidden=\"true\"></span>",
  "Кто хранит мои ключи?<span class=\"pm\" aria-hidden=\"true\"></span>": "Менин ачкычтарымды ким сактайт?<span class=\"pm\" aria-hidden=\"true\"></span>",
  "Какие сети поддерживаются?<span class=\"pm\" aria-hidden=\"true\"></span>": "Кайсы тармактар колдоого алынат?<span class=\"pm\" aria-hidden=\"true\"></span>",
@@ -227,7 +227,7 @@
  "Бета для iPhone в TestFlight · скоро в App Store": "iPhone үчүн бета TestFlight’та · жакында App Store’до",
  "Уже сейчас: бета для iPhone через <a href=\"https://testflight.apple.com/join/SMFTR96G\" target=\"_blank\" rel=\"noopener\">TestFlight</a>. В App Store приложение появится скоро.": "Азыр эле: iPhone үчүн бета <a href=\"https://testflight.apple.com/join/SMFTR96G\" target=\"_blank\" rel=\"noopener\">TestFlight</a> аркылуу. App Store’до тиркеме жакында чыгат.",
  "<span class=\"rules\" aria-hidden=\"true\"><i></i><i></i><i></i></span>Бета в TestFlight": "<span class=\"rules\" aria-hidden=\"true\"><i></i><i></i><i></i></span>TestFlight’тагы бета",
- "Установите бету на iPhone. Вопросы и отзывы присылайте в чат или на hi@zifrovoy.com.": "Бетаны iPhone’го орнотуңуз. Суроолорду жана пикирлерди чатка же hi@zifrovoy.com дарегине жибериңиз.",
+ "Установите бету на iPhone. Вопросы и отзывы присылайте в чат или на hi@zifra.ai.": "Бетаны iPhone’го орнотуңуз. Суроолорду жана пикирлерди чатка же hi@zifra.ai дарегине жибериңиз.",
  "Чат в Telegram": "Telegram чаты",
  "Соцсети": "Социалдык тармактар"
 }

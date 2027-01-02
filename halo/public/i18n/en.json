@@ -90,7 +90,7 @@
  "Начните": "Start",
  "<span class=\"rules\" aria-hidden=\"true\"><i></i><i></i><i></i></span>Вопросы": "<span class=\"rules\" aria-hidden=\"true\"><i></i><i></i><i></i></span>Questions",
  "Частые вопросы.": "Common questions.",
- "Не нашли ответ? Напишите на <span class=\"mono\">hi@zifrovoy.com</span>.": "Didn't find an answer? Write to <span class=\"mono\">hi@zifrovoy.com</span>.",
+ "Не нашли ответ? Напишите на <span class=\"mono\">hi@zifra.ai</span>.": "Didn't find an answer? Write to <span class=\"mono\">hi@zifra.ai</span>.",
  "Что такое Zifra?<span class=\"pm\" aria-hidden=\"true\"></span>": "What is Zifra?<span class=\"pm\" aria-hidden=\"true\"></span>",
  "Кто хранит мои ключи?<span class=\"pm\" aria-hidden=\"true\"></span>": "Who holds my keys?<span class=\"pm\" aria-hidden=\"true\"></span>",
  "Какие сети поддерживаются?<span class=\"pm\" aria-hidden=\"true\"></span>": "Which networks are supported?<span class=\"pm\" aria-hidden=\"true\"></span>",
@@ -227,7 +227,7 @@
  "Бета для iPhone в TestFlight · скоро в App Store": "iPhone beta on TestFlight · App Store soon",
  "Уже сейчас: бета для iPhone через <a href=\"https://testflight.apple.com/join/SMFTR96G\" target=\"_blank\" rel=\"noopener\">TestFlight</a>. В App Store приложение появится скоро.": "Right now: the iPhone beta via <a href=\"https://testflight.apple.com/join/SMFTR96G\" target=\"_blank\" rel=\"noopener\">TestFlight</a>. The App Store release is coming soon.",
  "<span class=\"rules\" aria-hidden=\"true\"><i></i><i></i><i></i></span>Бета в TestFlight": "<span class=\"rules\" aria-hidden=\"true\"><i></i><i></i><i></i></span>Beta on TestFlight",
- "Установите бету на iPhone. Вопросы и отзывы присылайте в чат или на hi@zifrovoy.com.": "Install the beta on your iPhone. Send questions and feedback to the chat or to hi@zifrovoy.com.",
+ "Установите бету на iPhone. Вопросы и отзывы присылайте в чат или на hi@zifra.ai.": "Install the beta on your iPhone. Send questions and feedback to the chat or to hi@zifra.ai.",
  "Чат в Telegram": "Telegram chat",
  "Соцсети": "Social"
 }

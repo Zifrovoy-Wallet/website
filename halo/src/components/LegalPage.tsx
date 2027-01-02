@@ -10,10 +10,10 @@ const COMPANY = "PROEKT TSIFROVOI OSOO";
 const DBA = "Zifra";
 const ADDRESS = "5, 18 per. Klubny, Bishkek, Kyrgyz Republic";
 const DUNS = "44-756-0123";
-const EMAIL = "hi@zifrovoy.com";
-const WEBSITE = "https://zifrovoy.com";
+const EMAIL = "hi@zifra.ai";
+const WEBSITE = "https://zifra.ai";
 const PRIVACY_EFFECTIVE = "January 2, 2027";
-const TERMS_EFFECTIVE = "June 20, 2026";
+const TERMS_EFFECTIVE = "January 2, 2027";
 
 function H({ id, children }: { id?: string; children: React.ReactNode }) {
   return (
@@ -86,7 +86,7 @@ function Privacy() {
       </P>
       <UL>
         <li>Visit our website at {WEBSITE}, or any website of ours that links to this Privacy Policy.</li>
-        <li>Download and use our mobile application ({DBA} wallet, published in the app stores as Zifrovoy), or any other application of ours that links to this Privacy Policy.</li>
+        <li>Download and use our mobile application ({DBA} wallet), or any other application of ours that links to this Privacy Policy.</li>
         <li>Engage with us in other related ways, including any sales, marketing, or events.</li>
       </UL>
       <P>
@@ -160,7 +160,7 @@ function Privacy() {
       <H>4. When and with whom we share personal information</H>
       <UL>
         <li><b>Vendors and service providers</b> — hosting, customer service, cloud services, content delivery, analytics, communications, and transaction infrastructure providers, who access data only to perform their duties to us.</li>
-        <li><b>Services the Zifrovoy app uses</b> — Amazon Web Services and Expo host our servers. Sentry receives crash and error reports. PostHog receives anonymous usage data only if you allow it; you can turn it off in Settings. When you turn on AI chat, your messages and wallet address go to our AI service, which answers with Anthropic’s Claude through OpenRouter and can search the web and X with Exa and xAI. DeBank provides the balances and activity of your wallet addresses. Hyperliquid and Polymarket receive the orders you place or copy; Privy provides the wallet used for copying predictions. WalletConnect relays your connections to other apps. Apple and Google deliver the push notifications you turn on. Each receives only what it needs for that purpose.</li>
+        <li><b>Services the Zifra app uses</b> — Amazon Web Services and Expo host our servers. Sentry receives crash and error reports. PostHog receives anonymous usage data only if you allow it; you can turn it off in Settings. When you turn on AI chat, your messages and wallet address go to our AI service, which answers with Anthropic’s Claude through OpenRouter and can search the web and X with Exa and xAI. DeBank provides the balances and activity of your wallet addresses. Hyperliquid and Polymarket receive the orders you place or copy; Privy provides the wallet used for copying predictions. WalletConnect relays your connections to other apps. Apple and Google deliver the push notifications you turn on. Each receives only what it needs for that purpose.</li>
         <li><b>Claude and ChatGPT</b> — If you connect Claude or ChatGPT to a wallet, it can see that wallet’s address, balances, activity and permissions through our server. Anthropic or OpenAI handle that data under their own terms. You can disconnect it in Settings at any time.</li>
         <li><b>Business transfers</b> — in connection with a merger, reorganization, or sale of assets, your data may be transferred to a successor or affiliate.</li>
         <li><b>Government authorities or other third parties</b> — where required by law, to defend our rights, to detect or prevent fraud or illegal activity, or to protect users or the public.</li>

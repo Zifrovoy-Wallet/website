@@ -1,6 +1,6 @@
 import { useI18n } from "../i18n";
 
-const CONTACT_EMAIL = "hi@zifrovoy.com";
+const CONTACT_EMAIL = "hi@zifra.ai";
 
 export function Footer() {
   const { t } = useI18n();
