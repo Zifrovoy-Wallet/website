@@ -10,6 +10,12 @@
       "has": [{ "type": "host", "value": "www.zifrovoy.com" }],
       "destination": "https://www.zifra.ai/:path*",
       "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "zifrovoy.vercel.app" }],
+      "destination": "https://www.zifra.ai/:path*",
+      "permanent": true
     }
   ],
   "rewrites": [
