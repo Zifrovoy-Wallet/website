@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Open Zifra</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="/img/print/mark-icon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3">
+<link rel="manifest" href="/site.webmanifest?v=3">
+<meta name="theme-color" content="#0f1013">
+<script>
+/* Same start as the landing page: Dusk, unless Day was chosen there or here. */
+(function(){var m=null;try{m=localStorage.getItem("zifra.print.mode");}catch(e){}document.documentElement.setAttribute("data-theme",m==="light"?"light":"dark");})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Noto+Sans+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="/src/legal/legal.css">
+<style>
+.open { min-height: 100svh; display: grid; align-content: center; justify-items: start; gap: 18px; max-width: 440px; margin: 0 auto; padding: 40px 24px; }
+.open .brand { margin-bottom: 22px; }
+.open h1 { font-size: 34px; line-height: 1.1; }
+.open p { color: var(--ink-2); }
+.open .btn { justify-content: center; width: 100%; height: 56px; margin-top: 10px; font-size: 17px; }
+.open .help { font-size: 15px; }
+</style>
+</head>
+<body>
+<!-- A link into the app, /app/<screen>, that the phone opened here: it has no Zifra, or one that doesn't know this address. -->
+<main class="open">
+  <a class="brand" href="/"><svg class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 148 148" aria-hidden="true" fill="currentColor"><g><circle cx="63.375" cy="43.058" r="6.076"></circle><circle cx="53.816" cy="33.285" r="6.076"></circle><circle cx="44.253" cy="23.513" r="6.076"></circle><circle cx="34.693" cy="33.285" r="6.076"></circle><circle cx="25.131" cy="43.057" r="6.076"></circle><circle cx="15.571" cy="52.828" r="6.076"></circle><circle cx="6.01" cy="43.057" r="6.076"></circle><circle cx="34.694" cy="52.828" r="6.076"></circle><circle cx="44.253" cy="62.6" r="6.076"></circle></g><g><circle cx="84.624" cy="103.857" r="6.076"></circle><circle cx="94.185" cy="113.627" r="6.076"></circle><circle cx="103.747" cy="123.4" r="6.076"></circle><circle cx="113.307" cy="113.627" r="6.076"></circle><circle cx="122.869" cy="103.857" r="6.076"></circle><circle cx="132.43" cy="94.085" r="6.076"></circle><circle cx="141.99" cy="103.857" r="6.076"></circle><circle cx="113.307" cy="94.085" r="6.076"></circle><circle cx="103.747" cy="84.313" r="6.076"></circle></g><g><circle cx="82.499" cy="45.228" r="6.076"></circle><circle cx="101.622" cy="64.77" r="6.076"></circle><circle cx="111.181" cy="54.999" r="6.076"></circle><circle cx="120.743" cy="45.228" r="6.076"></circle><circle cx="111.181" cy="35.455" r="6.076"></circle><circle cx="101.62" cy="25.684" r="6.076"></circle><circle cx="92.06" cy="15.913" r="6.076"></circle><circle cx="101.62" cy="6.142" r="6.076"></circle><circle cx="92.06" cy="35.455" r="6.076"></circle></g><g><circle cx="45.316" cy="83.228" r="6.076"></circle><circle cx="35.756" cy="93" r="6.076"></circle><circle cx="26.194" cy="102.772" r="6.076"></circle><circle cx="35.756" cy="112.543" r="6.076"></circle><circle cx="45.316" cy="122.315" r="6.076"></circle><circle cx="54.877" cy="132.087" r="6.076"></circle><circle cx="45.316" cy="141.858" r="6.076"></circle><circle cx="54.877" cy="112.543" r="6.076"></circle><circle cx="64.439" cy="102.772" r="6.076"></circle></g><path d="M85.5773 74.3881H109.891V72.9245H86.6467C81.4038 71.2217 77.1442 65.549 75.3302 58.1043V16.3747H73.47V57.9828C71.6729 65.4872 67.3955 71.2124 62.1242 72.9245H39.4629V74.3881H63.1936C67.9702 76.4855 71.7961 81.9318 73.47 88.9219V130.53H75.3302V88.8004C77.0192 81.8688 80.8283 76.4733 85.5773 74.3881Z"></path></svg><b>Zifra</b></a>
+  <h1 id="title">This link opens on your iPhone</h1>
+  <p id="text">It leads into the Zifra app. Open it on the iPhone that has Zifra.</p>
+  <a class="btn btn-ink" id="go" href="https://testflight.apple.com/join/SMFTR96G">Zifra for iPhone</a>
+  <p class="help" id="help" hidden><span id="before"></span> <a href="https://testflight.apple.com/join/SMFTR96G" id="update"></a><span id="after"></span></p>
+</main>
+<script>
+(function () {
+  var words = {
+    en: {
+      phone: ["Open this in Zifra", "This link leads into the app.", "Open Zifra"],
+      other: ["This link opens on your iPhone", "It leads into the Zifra app. Open it on the iPhone that has Zifra.", "Zifra for iPhone"],
+      help: ["Nothing opens?", "Update Zifra", ", then try again."]
+    },
+    ru: {
+      phone: ["Откройте в Zifra", "Эта ссылка ведёт в приложение.", "Открыть Zifra"],
+      other: ["Эта ссылка открывается на iPhone", "Она ведёт в приложение Zifra. Откройте её на iPhone, где установлена Zifra.", "Zifra для iPhone"],
+      help: ["Ничего не открылось?", "Обновите Zifra", " и попробуйте ещё раз."]
+    },
+    uk: {
+      phone: ["Відкрийте в Zifra", "Це посилання веде в застосунок.", "Відкрити Zifra"],
+      other: ["Це посилання відкривається на iPhone", "Воно веде в застосунок Zifra. Відкрийте його на iPhone, де встановлено Zifra.", "Zifra для iPhone"],
+      help: ["Нічого не відкрилося?", "Оновіть Zifra", " і спробуйте ще раз."]
+    }
+  };
+  var own = (navigator.language || "en").slice(0, 2);
+  var lang = own === "uk" ? "uk" : /^(ru|be|kk|ky|uz)$/.test(own) ? "ru" : "en";
+  // an iPad calls itself a Mac
+  var phone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  var put = function (id, text) { document.getElementById(id).textContent = text; };
+  var main = words[lang][phone ? "phone" : "other"];
+  document.documentElement.lang = lang;
+  document.title = main[0] + " — Zifra";
+  put("title", main[0]); put("text", main[1]); put("go", main[2]);
+  if (!phone) return;
+  // the same turn as in the app: src/utils/universal-links.ts (zifrovoy-mobile)
+  document.getElementById("go").href = "zifrovoy:///" + (location.pathname.replace(/^\/app\/*/, "") || "home") + location.search;
+  put("before", words[lang].help[0]); put("update", words[lang].help[1]); put("after", words[lang].help[2]);
+  document.getElementById("help").hidden = false;
+})();
+</script>
+</body>
+</html>

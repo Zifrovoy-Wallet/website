@@ -6,7 +6,7 @@
   "framework": null,
   "redirects": [
     {
-      "source": "/:path((?!\\.well-known/|app/|app$).*)",
+      "source": "/:path((?!\\.well-known/).*)",
       "has": [{ "type": "host", "value": "www.zifrovoy.com" }],
       "destination": "https://www.zifra.ai/:path*",
       "permanent": true
@@ -26,6 +26,14 @@
     {
       "source": "/privacy",
       "destination": "/privacy.html"
+    },
+    {
+      "source": "/app",
+      "destination": "/open.html"
+    },
+    {
+      "source": "/app/(.*)",
+      "destination": "/open.html"
     },
     {
       "source": "/kg",
